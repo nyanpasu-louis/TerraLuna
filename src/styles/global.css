@@ -91,47 +91,44 @@ body {
   transition: padding 0.2s ease, font-size 0.2s ease;
 }
 
-.theme-toggle {
+.theme-selector {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
-  border: 0;
+  gap: 2px;
+  padding: 3px;
   border-radius: var(--radius-sm);
   background: var(--surface);
+}
+
+.theme-selector__option {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
   color: var(--ink-soft);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   line-height: 1;
-  min-height: 32px;
+  min-height: 26px;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.theme-toggle:hover {
+.theme-selector__option:hover,
+.theme-selector__option.is-selected {
   background: var(--surface-strong);
   color: var(--ink);
 }
 
-.theme-toggle__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1em;
-  height: 1em;
-  flex: none;
+.app-header__bar.is-collapsed .theme-selector {
+  padding: 2px;
 }
 
-.theme-toggle__icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.app-header__bar.is-collapsed .theme-toggle {
-  padding: 3px 10px;
-  font-size: 0.68rem;
-  min-height: 24px;
+.app-header__bar.is-collapsed .theme-selector__option {
+  padding: 4px 7px;
+  font-size: 0.64rem;
+  min-height: 22px;
 }
 
 .status-pill__sep {

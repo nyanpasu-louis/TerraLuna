@@ -4,7 +4,7 @@ import type { GeoPoint } from './types/coordinates';
 import type { BodyKind, DisplaySettings } from './types/map';
 import { DEFAULT_STEP_SECONDS } from './config';
 import { useScrolled } from './hooks/useScrolled';
-import { Header } from './components/Header';
+import { Header, type ThemePreference } from './components/Header';
 import { ControlPanel } from './components/ControlPanel';
 import { EarthMap } from './components/EarthMap';
 import { MoonMap } from './components/MoonMap';
@@ -23,17 +23,16 @@ const INITIAL_SETTINGS: DisplaySettings = {
 
 type ColorTheme = 'light' | 'dark';
 
-function localTimeTheme(): ColorTheme {
-  const hour = new Date().getHours();
-  return hour >= 18 || hour < 6 ? 'dark' : 'light';
+function browserColorTheme(): ColorTheme {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export default function App() {
   const [simTimeMs, setSimTimeMs] = useState(() => Date.now());
   const [playing, setPlaying] = useState(false);
   const [stepSeconds, setStepSeconds] = useState(DEFAULT_STEP_SECONDS);
-  const [theme, setTheme] = useState<ColorTheme>(localTimeTheme);
-  const [manualTheme, setManualTheme] = useState(false);
+  const [themePreference, setThemePreference] = useState<ThemePreference>('system');
+  const [systemTheme, setSystemTheme] = useState<ColorTheme>(browserColorTheme);
   const [settings, setSettings] = useState<DisplaySettings>(INITIAL_SETTINGS);
   const [activeFunction, setActiveFunction] = useState<FunctionDefinition>(() =>
     functionDefinition('earthDaylight'),
@@ -47,16 +46,22 @@ export default function App() {
 
   const date = useMemo(() => new Date(simTimeMs), [simTimeMs]);
   const state = useMemo(() => computeAstronomicalState(date), [date]);
+  const theme = themePreference === 'system' ? systemTheme : themePreference;
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   useEffect(() => {
-    if (manualTheme) return;
-    const timer = window.setInterval(() => setTheme(localTimeTheme()), 60_000);
-    return () => window.clearInterval(timer);
-  }, [manualTheme]);
+    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const updateSystemTheme = (event: MediaQueryListEvent) => {
+      setSystemTheme(event.matches ? 'dark' : 'light');
+    };
+
+    setSystemTheme(colorScheme.matches ? 'dark' : 'light');
+    colorScheme.addEventListener('change', updateSystemTheme);
+    return () => colorScheme.removeEventListener('change', updateSystemTheme);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -90,11 +95,8 @@ export default function App() {
   return (
     <div className="app">
       <Header
-        theme={theme}
-        onToggleTheme={() => {
-          setManualTheme(true);
-          setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
-        }}
+        themePreference={themePreference}
+        onThemePreferenceChange={setThemePreference}
         collapsed={collapsedHeader}
       />
 
