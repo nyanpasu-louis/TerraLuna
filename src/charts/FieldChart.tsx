@@ -221,13 +221,13 @@ export function FieldChart({
               <path
                 d={contourPath}
                 fill="none"
-                stroke="rgba(244, 241, 236, 0.9)"
+                stroke="rgba(var(--paper-rgb), 0.9)"
                 strokeWidth={2.4}
               />
               <path
                 d={contourPath}
                 fill="none"
-                stroke="rgba(74, 74, 71, 0.8)"
+                stroke="rgba(var(--ink-rgb), 0.8)"
                 strokeWidth={1}
                 strokeDasharray="5 4"
               />
@@ -316,7 +316,7 @@ export function FieldChart({
                 x2={sx(currentX)}
                 y1={MARGIN.top}
                 y2={MARGIN.top + plotHeight}
-                stroke="rgba(244, 241, 236, 0.75)"
+                stroke="rgba(var(--paper-rgb), 0.75)"
                 strokeWidth={2.6}
               />
               <line
@@ -324,7 +324,7 @@ export function FieldChart({
                 x2={sx(currentX)}
                 y1={MARGIN.top}
                 y2={MARGIN.top + plotHeight}
-                stroke="rgba(74, 74, 71, 0.85)"
+                stroke="rgba(var(--ink-rgb), 0.85)"
                 strokeWidth={1}
                 strokeDasharray="4 3"
               />
@@ -333,7 +333,7 @@ export function FieldChart({
                 x2={MARGIN.left + plotWidth}
                 y1={sy(currentHours)}
                 y2={sy(currentHours)}
-                stroke="rgba(244, 241, 236, 0.75)"
+                stroke="rgba(var(--paper-rgb), 0.75)"
                 strokeWidth={2.6}
               />
               <line
@@ -341,7 +341,7 @@ export function FieldChart({
                 x2={MARGIN.left + plotWidth}
                 y1={sy(currentHours)}
                 y2={sy(currentHours)}
-                stroke="rgba(74, 74, 71, 0.85)"
+                stroke="rgba(var(--ink-rgb), 0.85)"
                 strokeWidth={1}
                 strokeDasharray="4 3"
               />
@@ -349,8 +349,8 @@ export function FieldChart({
                 cx={sx(currentX)}
                 cy={sy(currentHours)}
                 r={4}
-                fill="#f4f1ec"
-                stroke="#4a4a47"
+                fill="var(--paper)"
+                stroke="var(--ink)"
                 strokeWidth={1.4}
               />
             </g>
@@ -363,7 +363,7 @@ export function FieldChart({
                 x2={hoverPoint.px}
                 y1={MARGIN.top}
                 y2={MARGIN.top + plotHeight}
-                stroke="rgba(244, 241, 236, 0.8)"
+                stroke="rgba(var(--paper-rgb), 0.8)"
                 strokeWidth={2}
               />
               <line
@@ -371,7 +371,7 @@ export function FieldChart({
                 x2={hoverPoint.px}
                 y1={MARGIN.top}
                 y2={MARGIN.top + plotHeight}
-                stroke="rgba(74, 74, 71, 0.6)"
+                stroke="rgba(var(--ink-rgb), 0.6)"
                 strokeWidth={0.9}
                 strokeDasharray="3 3"
               />
@@ -380,7 +380,7 @@ export function FieldChart({
                 x2={MARGIN.left + plotWidth}
                 y1={hoverPoint.py}
                 y2={hoverPoint.py}
-                stroke="rgba(244, 241, 236, 0.8)"
+                stroke="rgba(var(--paper-rgb), 0.8)"
                 strokeWidth={2}
               />
               <line
@@ -388,7 +388,7 @@ export function FieldChart({
                 x2={MARGIN.left + plotWidth}
                 y1={hoverPoint.py}
                 y2={hoverPoint.py}
-                stroke="rgba(74, 74, 71, 0.6)"
+                stroke="rgba(var(--ink-rgb), 0.6)"
                 strokeWidth={0.9}
                 strokeDasharray="3 3"
               />
@@ -397,7 +397,7 @@ export function FieldChart({
                 cy={hoverPoint.py}
                 r={3.4}
                 fill="none"
-                stroke="#f4f1ec"
+                stroke="var(--paper)"
                 strokeWidth={2.4}
               />
               <circle
@@ -405,7 +405,7 @@ export function FieldChart({
                 cy={hoverPoint.py}
                 r={3.4}
                 fill="none"
-                stroke="#4a4a47"
+                stroke="var(--ink)"
                 strokeWidth={0.9}
               />
             </g>

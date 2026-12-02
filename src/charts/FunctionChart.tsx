@@ -377,7 +377,7 @@ export function FunctionChart({
             y={MARGIN.top}
             width={plotWidth}
             height={plotHeight}
-            fill="rgba(244, 241, 236, 0.55)"
+            fill="rgba(var(--paper-rgb), 0.55)"
           />
 
           {showGrid
@@ -532,7 +532,7 @@ export function FunctionChart({
                       cy={sy(y)}
                       r={2.6}
                       fill={item.color}
-                      stroke="#f4f1ec"
+                      stroke="var(--paper)"
                       strokeWidth={1}
                     />
                   );
@@ -594,7 +594,7 @@ export function FunctionChart({
                   cy={sy(currentY)}
                   r={4}
                   fill="#5f7a84"
-                  stroke="#f4f1ec"
+                  stroke="var(--paper)"
                   strokeWidth={1.4}
                 />
               ) : null}

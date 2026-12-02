@@ -1,6 +1,7 @@
 import type { AstronomicalState } from '../types/astronomy';
 import type { DisplaySettings } from '../types/map';
 import { GRID_INTERVAL_OPTIONS, LAT_LIMIT_OPTIONS } from '../config';
+import type { FunctionDefinition } from '../functions/types';
 import { formatAngle360, formatGeo, formatSigned, utcDateString, utcTimeString } from '../utils/format';
 import { TimeController, type TimeControllerProps } from './TimeController';
 
@@ -11,12 +12,14 @@ export interface ControlPanelProps
   > {
   state: AstronomicalState;
   settings: DisplaySettings;
+  functionDefinition: FunctionDefinition;
   onSettingsChange: (patch: Partial<DisplaySettings>) => void;
 }
 
 export function ControlPanel({
   state,
   settings,
+  functionDefinition,
   onSettingsChange,
   ...timeProps
 }: ControlPanelProps) {
@@ -157,17 +160,17 @@ export function ControlPanel({
 
       <div className="precision-note">
         <p>
-          投影与坐标系：墨卡托投影，东经为正。地球为地固坐标系，太阳方向由 UTC
-          时刻的恒星时与太阳赤纬求得；月球为月固（月心）坐标系，太阳方向经 IAU 2000
-          月球自转姿态变换到月固系，天平动随姿态模型一并体现。白昼判定为太阳高度角 ≥&nbsp;0°；
-          晨昏线两侧各 6° 经度（共 12°，约 0.033 个自转周期）的橘色时段为清晨 / 黄昏。
+          地图采用墨卡托投影，东经为正。太阳高度角 ≥&nbsp;0° 判定为白昼；晨昏过渡区位于日照边界两侧各 6°。
         </p>
         <p>
-          计算说明：太阳位置采用 Meeus 低精度历表；月球姿态采用 IAU 2000
-          模型的主要周期项。月球星历为低精度近似，非高精度星历。太阳黄经为地心视黄经，春分点起算
-          0°、沿黄道向东递增；地面 / 月面照亮比例均按 (1&nbsp;+&nbsp;cos&nbsp;相位角)&nbsp;/&nbsp;2
-          计算，两者的相位角互补，故两者之和为 100%。
+          太阳位置采用 Meeus 低精度历表；月球星历与姿态基于 IAU 2000 主要周期项，为近似模型。
+          太阳黄经以春分点为 0° 向东递增；地球与月球照亮比例按 (1&nbsp;+&nbsp;cos&nbsp;相位角)&nbsp;/&nbsp;2
+          计算，结果互补、总和为 100%。
         </p>
+        <div className="fn-model">
+          <p>{functionDefinition.coordinateSystem}</p>
+          <p>{functionDefinition.modelNote}</p>
+        </div>
       </div>
     </aside>
   );

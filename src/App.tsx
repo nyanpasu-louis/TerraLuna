@@ -10,6 +10,7 @@ import { EarthMap } from './components/EarthMap';
 import { MoonMap } from './components/MoonMap';
 import { GlobePanel } from './components/GlobePanel';
 import { FunctionLab } from './charts/FunctionLab';
+import { functionDefinition, type FunctionDefinition } from './functions';
 
 const INITIAL_SETTINGS: DisplaySettings = {
   showGraticule: true,
@@ -20,11 +21,23 @@ const INITIAL_SETTINGS: DisplaySettings = {
   latLimitDeg: 80,
 };
 
+type ColorTheme = 'light' | 'dark';
+
+function localTimeTheme(): ColorTheme {
+  const hour = new Date().getHours();
+  return hour >= 18 || hour < 6 ? 'dark' : 'light';
+}
+
 export default function App() {
   const [simTimeMs, setSimTimeMs] = useState(() => Date.now());
   const [playing, setPlaying] = useState(false);
   const [stepSeconds, setStepSeconds] = useState(DEFAULT_STEP_SECONDS);
+  const [theme, setTheme] = useState<ColorTheme>(localTimeTheme);
+  const [manualTheme, setManualTheme] = useState(false);
   const [settings, setSettings] = useState<DisplaySettings>(INITIAL_SETTINGS);
+  const [activeFunction, setActiveFunction] = useState<FunctionDefinition>(() =>
+    functionDefinition('earthDaylight'),
+  );
   // A single selection per body, shared by its Mercator map and its 3D globe.
   const [selected, setSelected] = useState<Record<BodyKind, GeoPoint | null>>({
     earth: null,
@@ -34,6 +47,16 @@ export default function App() {
 
   const date = useMemo(() => new Date(simTimeMs), [simTimeMs]);
   const state = useMemo(() => computeAstronomicalState(date), [date]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    if (manualTheme) return;
+    const timer = window.setInterval(() => setTheme(localTimeTheme()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [manualTheme]);
 
   useEffect(() => {
     if (!playing) return;
@@ -66,12 +89,20 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header playing={playing} stepSeconds={stepSeconds} collapsed={collapsedHeader} />
+      <Header
+        theme={theme}
+        onToggleTheme={() => {
+          setManualTheme(true);
+          setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+        }}
+        collapsed={collapsedHeader}
+      />
 
       <main className="app__main">
         <ControlPanel
           state={state}
           settings={settings}
+          functionDefinition={activeFunction}
           onSettingsChange={updateSettings}
           date={date}
           playing={playing}
@@ -106,6 +137,7 @@ export default function App() {
             onTimeChange={(next) => setSimTimeMs(next.getTime())}
             selected={selected}
             onSelect={selectPoint}
+            onDefinitionChange={setActiveFunction}
           />
         </div>
       </main>

@@ -32,8 +32,6 @@ interface AngleRowProps {
   display: string;
   presets: number[];
   presetLabel: (value: number) => string;
-  disabled?: boolean;
-  disabledHint?: string;
   hint?: string;
   onChange: (value: number) => void;
 }
@@ -47,14 +45,12 @@ function AngleRow({
   display,
   presets,
   presetLabel,
-  disabled,
-  disabledHint,
   hint,
   onChange,
 }: AngleRowProps) {
   const clamp = (next: number) => Math.min(max, Math.max(min, next));
   return (
-    <div className={`fn-angle${disabled ? ' is-disabled' : ''}`}>
+    <div className="fn-angle">
       <div className="fn-angle__head">
         <span className="fn-angle__label">{label}</span>
         <input
@@ -64,7 +60,6 @@ function AngleRow({
           max={max}
           step={step}
           value={Number(value.toFixed(1))}
-          disabled={disabled}
           onChange={(event) => {
             const next = Number(event.target.value);
             if (Number.isFinite(next)) onChange(clamp(next));
@@ -81,12 +76,8 @@ function AngleRow({
         step={step}
         value={clamp(value)}
         style={fillStyle(value, min, max)}
-        disabled={disabled}
         onChange={(event) => onChange(clamp(Number(event.target.value)))}
       />
-      {disabled && disabledHint ? (
-        <p className="fn-angle__hint">{disabledHint}</p>
-      ) : null}
       {hint ? <p className="fn-angle__hint">{hint}</p> : null}
       <div className="fn-presets">
         {presets.map((preset) => (
@@ -94,7 +85,6 @@ function AngleRow({
             key={preset}
             type="button"
             className={`fn-chip${Math.abs(preset - value) < 0.5 ? ' is-active' : ''}`}
-            disabled={disabled}
             onClick={() => onChange(preset)}
           >
             {presetLabel(preset)}
@@ -142,24 +132,24 @@ export function FunctionParameters({
         onChange={onLatChange}
       />
 
-      <AngleRow
-        label={isMoon ? '月面经度 λₘ' : '地理经度 λ'}
-        value={lonDeg}
-        min={-180}
-        max={180}
-        step={1}
-        display={formatLongitude(lonDeg, 1)}
-        presets={LON_PRESETS}
-        presetLabel={lonLabel}
-        disabled={!definition.usesLongitude}
-        disabledHint="本函数（球面日照时长）与经度无关，经度只影响高度角函数。"
-        hint={
-          isField
-            ? '二维图谱中经度只决定当前标记的纵坐标（地方真太阳时），不改变图谱数值。'
-            : undefined
-        }
-        onChange={onLonChange}
-      />
+      {definition.usesLongitude ? (
+        <AngleRow
+          label={isMoon ? '月面经度 λₘ' : '地理经度 λ'}
+          value={lonDeg}
+          min={-180}
+          max={180}
+          step={1}
+          display={formatLongitude(lonDeg, 1)}
+          presets={LON_PRESETS}
+          presetLabel={lonLabel}
+          hint={
+            isField
+              ? '二维图谱中经度只决定当前标记的纵坐标（地方真太阳时），不改变图谱数值。'
+              : undefined
+          }
+          onChange={onLonChange}
+        />
+      ) : null}
 
       {isField ? null : (
         <div className="fn-compare">

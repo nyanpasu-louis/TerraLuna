@@ -1,16 +1,12 @@
-import { STEP_OPTIONS } from '../config';
-
 export interface HeaderProps {
-  playing: boolean;
-  stepSeconds: number;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   collapsed: boolean;
 }
 
-function stepLabel(stepSeconds: number): string {
-  return STEP_OPTIONS.find((option) => option.seconds === stepSeconds)?.label ?? '自定义';
-}
-
-export function Header({ playing, stepSeconds, collapsed }: HeaderProps) {
+export function Header({ theme, onToggleTheme, collapsed }: HeaderProps) {
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  const themeLabel = nextTheme === 'dark' ? '深色模式' : '浅色模式';
   return (
     <header className="app-header">
       <div className={`app-header__bar${collapsed ? ' is-collapsed' : ''}`}>
@@ -19,12 +15,27 @@ export function Header({ playing, stepSeconds, collapsed }: HeaderProps) {
           <h1>TerraLuna</h1>
         </div>
         <div className="app-header__side app-header__side--end">
-          <span className={`status-pill${playing ? ' is-playing' : ''}`}>
-            <span className="status-dot" />
-            <span>{playing ? '播放中' : '已暂停'}</span>
-            <span className="status-pill__sep">·</span>
-            <span>{stepLabel(stepSeconds)}</span>
-          </span>
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={`切换到${themeLabel}`}
+            aria-pressed={theme === 'dark'}
+            onClick={onToggleTheme}
+          >
+            <span className="theme-toggle__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                {nextTheme === 'dark' ? (
+                  <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+                ) : (
+                  <>
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                  </>
+                )}
+              </svg>
+            </span>
+            <span>{themeLabel}</span>
+          </button>
         </div>
       </div>
     </header>

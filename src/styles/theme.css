@@ -30,11 +30,14 @@
 }
 
 :root {
-  /* Morandi neutrals: warm greys with the faintest colour cast. */
-  --page-bg: #e5e1da;
-  --paper: #f4f1ec;
-  --surface: #ece8e1;
-  --surface-strong: #e1dcd4;
+  /* Soft off-white neutrals keep the page bright without stark white. */
+  --page-bg: #f7f7f5;
+  --paper: #fffefa;
+  --surface: #f1f1ed;
+  --surface-strong: #e7e8e4;
+  --paper-rgb: 255, 254, 250;
+  --surface-rgb: 241, 241, 237;
+  --ink-rgb: 74, 74, 71;
   --ink: #4a4a47;
   --ink-soft: #8b857c;
 
@@ -72,4 +75,49 @@
   --sun: #d8b184;
   --sun-deep: #b98f63;
   --selected: #b5867b;
+  --chart-grid: rgba(158, 151, 140, 0.45);
+  --chart-ink-soft: rgba(139, 133, 124, 0.9);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page-bg: #171b1e;
+  --paper: #202629;
+  --surface: #292f33;
+  --surface-strong: #363e42;
+  --paper-rgb: 32, 38, 41;
+  --surface-rgb: 41, 47, 51;
+  --ink-rgb: 226, 231, 232;
+  --ink: #e2e7e8;
+  --ink-soft: #aab4b7;
+
+  --shadow-soft: 0 1px 5px rgba(0, 0, 0, 0.28);
+  --accent: #91b4c0;
+
+  --ocean: #34434a;
+  --land: #65796c;
+  --coast: #a1b0ab;
+
+  --moon-base: #c5c8c7;
+  --mare: #858d8f;
+  --mare-line: #5d6669;
+  --crater-fill: #92999a;
+  --crater-line: #5f686a;
+
+  --terminator: #d29a8c;
+  --terminator-soft: #493536;
+  --twilight: #e1a15e;
+  --moon-mark: #e5e8e5;
+  --moon-mark-line: #515c60;
+  --earth-mark: #a9c8bd;
+  --earth-mark-line: #3e5b50;
+  --graticule: #667276;
+  --equator: #8b989b;
+  --grid-dashed: #9aa6a9;
+  --sun: #e4c28e;
+  --sun-deep: #bb925f;
+  --selected: #d29a8c;
+  --chart-grid: rgba(170, 182, 186, 0.24);
+  --chart-ink-soft: rgba(188, 198, 201, 0.86);
 }

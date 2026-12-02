@@ -53,7 +53,7 @@ export interface FunctionDefinition {
   /** Day-length functions do not depend on the observation longitude. */
   usesLongitude: boolean;
   formula: string;
-  physicalMeaning: string;
+  physicalMeaning?: string;
   variables: FunctionVariable[];
   coordinateSystem: string;
   modelNote: string;

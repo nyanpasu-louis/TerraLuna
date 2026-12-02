@@ -36,7 +36,9 @@ export function FormulaPanel({
 
       <p className="formula formula--block">{definition.formula}</p>
 
-      <p className="fn-meaning">{definition.physicalMeaning}</p>
+      {definition.physicalMeaning ? (
+        <p className="fn-meaning">{definition.physicalMeaning}</p>
+      ) : null}
 
       <dl className="fn-vars">
         {definition.variables.map((variable) => (
@@ -76,16 +78,6 @@ export function FormulaPanel({
         ))}
       </dl>
 
-      <div className="fn-model">
-        <p>
-          <span className="fn-model__tag">坐标系统</span>
-          {definition.coordinateSystem}
-        </p>
-        <p>
-          <span className="fn-model__tag">模型精度</span>
-          {definition.modelNote}
-        </p>
-      </div>
     </div>
   );
 }

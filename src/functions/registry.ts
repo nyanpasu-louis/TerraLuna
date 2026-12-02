@@ -88,8 +88,6 @@ export const FUNCTION_LIST: FunctionDefinition[] = [
     yDigits: 2,
     usesLongitude: true,
     formula: 'sin h = sin φ · sin δ + cos φ · cos δ · cos H      H = (T − 12 h) × 15°',
-    physicalMeaning:
-      '把日期与时刻拆成两个独立自变量：太阳黄经决定太阳赤纬 δ（季节），地方真太阳时 T 决定当地时角 H（昼夜）。图谱中每个点都对应一个真实可到达的“日期 + 地方真太阳时”组合。',
     variables: [
       { symbol: 'φ', meaning: '观测点地理纬度' },
       { symbol: 'λ☉', meaning: '太阳视黄经，决定太阳赤纬 δ' },
@@ -117,7 +115,7 @@ export const FUNCTION_LIST: FunctionDefinition[] = [
     usesLongitude: true,
     formula: 'h = arcsin( n · u )      u = (d · e − R♁ · n) / |d · e − R♁ · n|',
     physicalMeaning:
-      '把日期与时刻拆成两个独立自变量：太阳黄经决定当天的月球位置与相位（季节），地方真太阳时决定观测点的经度与时角（昼夜）。全年月出、月落时刻的变化因此一目了然。',
+      '太阳黄经决定当天的月球位置与相位（季节），地方真太阳时决定观测点的经度与时角（昼夜）。',
     variables: [
       { symbol: 'n', meaning: '观测点天顶方向单位向量（地固系）' },
       { symbol: 'e', meaning: '地固系中的月心方向（由月下点给出）' },
