@@ -1,0 +1,29 @@
+{
+  "name": "terraluna",
+  "private": true,
+  "version": "0.2.0",
+  "description": "地月天文几何模拟器 — Earth/Moon Mercator maps, real-time terminator, 3D lit globes and a live astronomical function lab",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "astro:verify": "tsx scripts/verify-astronomy.ts"
+  },
+  "dependencies": {
+    "@types/three": "^0.170.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  }
+}

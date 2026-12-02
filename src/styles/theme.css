@@ -1,0 +1,75 @@
+/* Morandi theme: muted, low-saturation color blocks with no border lines. */
+
+@font-face {
+  font-family: 'Google Sans';
+  src: url('../assets/fonts/GoogleSans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../assets/fonts/NotoSans.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Variable font (weights 200–700) used for the formula display. */
+@font-face {
+  font-family: 'Cascadia Code';
+  src: url('../../res/fonts/CascadiaCode.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+:root {
+  /* Morandi neutrals: warm greys with the faintest colour cast. */
+  --page-bg: #e5e1da;
+  --paper: #f4f1ec;
+  --surface: #ece8e1;
+  --surface-strong: #e1dcd4;
+  --ink: #4a4a47;
+  --ink-soft: #8b857c;
+
+  /* Shape + elevation tokens replace border lines. */
+  --radius-lg: 16px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --shadow-soft: 0 1px 3px rgba(74, 74, 71, 0.07);
+
+  /* Dusty blue accent, sage land, clay highlights. */
+  --accent: #6f8b96;
+
+  --ocean: #c8d3d8;
+  --land: #b9c4b2;
+  --coast: #8d9a97;
+
+  --moon-base: #e8e5df;
+  --mare: #aba59c;
+  --mare-line: #8a857c;
+  --crater-fill: #dedad3;
+  --crater-line: #a6a197;
+
+  --terminator: #b5867b;
+  --terminator-soft: #ebdfda;
+  --twilight: #c07a42;
+  /* Opposite-body glyphs, mirroring the sun marker's palette. */
+  --moon-mark: #eee8dc;
+  --moon-mark-line: #837c70;
+  --earth-mark: #a9c0b8;
+  --earth-mark-line: #58705f;
+  --graticule: #cfcac1;
+  --equator: #b2ab9f;
+  --grid-dashed: #9e978c;
+  --sun: #d8b184;
+  --sun-deep: #b98f63;
+  --selected: #b5867b;
+}
