@@ -58,7 +58,7 @@ export function MapPanel({
   const sunSummary = [
     `太阳直射点 ${formatGeo(sun.overhead.lat, sun.overhead.lon)}`,
     `可见太阳区域半径 ${sun.capRadiusDeg.toFixed(3)}°`,
-  ].join(' · ');
+  ];
 
   // The other body's geometry follows the "对天视点" switches.
   const oppositeSummary = [
@@ -68,13 +68,12 @@ export function MapPanel({
     ...(settings.showBodyVisibility
       ? [`可见${oppositeName}区域半径 ${opposite.capRadiusDeg.toFixed(3)}°`]
       : []),
-  ].join(' · ');
+  ];
 
   return (
     <section className="map-panel">
       <header className="map-panel__head">
         <h2 className="map-panel__title">{title}</h2>
-        <div className="map-panel__actions" ref={setToolbarHost} />
         <div className="map-panel__actions" ref={setToolbarHost} />
       </header>
 
@@ -96,7 +95,7 @@ export function MapPanel({
         <div className="map-details">
           <div className="map-card map-card--terminator">
             <div className="map-card__head">
-              <span>晨昏线 · 零太阳高度角</span>
+              <span>晨昏线</span>
               <button
                 type="button"
                 className="map-card__close"
@@ -136,10 +135,16 @@ export function MapPanel({
       )}
 
       <footer className="map-panel__foot">
-        <span className="map-panel__foot-line">{sunSummary}</span>
-        {oppositeSummary && (
-          <span className="map-panel__foot-line">{oppositeSummary}</span>
-        )}
+        {sunSummary.map((summary) => (
+          <span key={summary} className="map-panel__foot-line">
+            {summary}
+          </span>
+        ))}
+        {oppositeSummary.map((summary) => (
+          <span key={summary} className="map-panel__foot-line">
+            {summary}
+          </span>
+        ))}
       </footer>
     </section>
   );

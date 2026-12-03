@@ -22,7 +22,7 @@ export function MapToolbar({ zoom, onZoomIn, onZoomOut, onReset }: MapToolbarPro
         −
       </button>
       <button type="button" onClick={onReset} title="重置视图" aria-label="重置视图">
-        ⟲
+        重置
       </button>
     </div>
   );

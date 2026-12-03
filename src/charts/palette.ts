@@ -9,7 +9,7 @@ export const CURVE_PALETTE = [
   '#93a7a0',
 ];
 
-export const PRIMARY_CURVE_COLOR = '#5f7a84';
+export const PRIMARY_CURVE_COLOR = '#647c84';
 
 /** How many extra comparison latitudes the palette can colour. */
 export const MAX_EXTRA_LATITUDES = CURVE_PALETTE.length;

@@ -22,11 +22,10 @@ import {
 import type {
   AxisMode,
   CurveSpec,
-  FunctionDefinition,
   FunctionId,
   SeriesPoint,
 } from '../functions/types';
-import { formatLatitude, formatLongitude, utcDateString, utcTimeString } from '../utils/format';
+import { formatLatitude, utcDateString, utcTimeString } from '../utils/format';
 import { FunctionSelector } from './FunctionSelector';
 import { FunctionParameters } from './FunctionParameters';
 import { MultiCurveLegend } from './MultiCurveLegend';
@@ -68,7 +67,6 @@ export interface FunctionLabProps {
   onTimeChange: (date: Date) => void;
   selected: Record<BodyKind, GeoPoint | null>;
   onSelect: (body: BodyKind, point: GeoPoint | null) => void;
-  onDefinitionChange: (definition: FunctionDefinition) => void;
 }
 
 export function FunctionLab({
@@ -77,7 +75,6 @@ export function FunctionLab({
   onTimeChange,
   selected,
   onSelect,
-  onDefinitionChange,
 }: FunctionLabProps) {
   const [functionId, setFunctionId] = useState<FunctionId>(() =>
     selected.earth
@@ -103,10 +100,6 @@ export function FunctionLab({
   // Altitudes depend on the season *and* on the time of day, so they are drawn
   // as a two-variable field instead of a single-valued curve.
   const fieldMode = definition.chart === 'field';
-
-  useEffect(() => {
-    onDefinitionChange(definition);
-  }, [definition, onDefinitionChange]);
 
   // A selection coming from a map or a 3D globe updates the lab's observation
   // point and focuses the matching solar-altitude function. Selections the lab
@@ -243,7 +236,7 @@ export function FunctionLab({
         id: 'primary',
         latDeg: primary.lat,
         lonDeg: primary.lon,
-        label: `当前 φ ${formatLatitude(primary.lat, 1)} · λ ${formatLongitude(primary.lon, 1)}`,
+        label: '当前曲线',
         color: PRIMARY_CURVE_COLOR,
         primary: true,
       },
@@ -287,7 +280,7 @@ export function FunctionLab({
     : { max: null, min: null };
 
   const axisXLabel = fieldMode
-    ? `λ☉ ${currentX.toFixed(1)}° · T ${formatSolarHours(currentHours)}`
+    ? `λ☉ ${currentX.toFixed(1)}°　T ${formatSolarHours(currentHours)}`
     : axisMode === 'time'
       ? `${utcDateString(new Date(simTimeMs))} ${utcTimeString(new Date(simTimeMs))}`
       : `${currentX.toFixed(2)}°`;

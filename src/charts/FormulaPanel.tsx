@@ -61,12 +61,17 @@ export function FormulaPanel({
       </div>
 
       {max && min ? (
-        <p className="fn-extrema">
-          本曲线极值：最大 <strong>{max.y.toFixed(definition.yDigits)}</strong> {definition.yUnit}
-          （{formatExtremumX(max.x)}） · 最小{' '}
-          <strong>{min.y.toFixed(definition.yDigits)}</strong> {definition.yUnit}
-          （{formatExtremumX(min.x)}）
-        </p>
+        <div className="fn-extrema">
+          <span>本曲线极值</span>
+          <span>
+            最大 <strong>{max.y.toFixed(definition.yDigits)}</strong> {definition.yUnit}
+            （{formatExtremumX(max.x)}）
+          </span>
+          <span>
+            最小 <strong>{min.y.toFixed(definition.yDigits)}</strong> {definition.yUnit}
+            （{formatExtremumX(min.x)}）
+          </span>
+        </div>
       ) : null}
 
       <dl className="fn-params">

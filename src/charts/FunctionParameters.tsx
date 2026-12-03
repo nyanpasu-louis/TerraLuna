@@ -173,9 +173,6 @@ export function FunctionParameters({
               </button>
             ))}
           </div>
-          <p className="fn-compare__hint">
-            点选纬度可在同一张图上叠加多条曲线；当前纬度始终作为主曲线。
-          </p>
         </div>
       )}
     </div>

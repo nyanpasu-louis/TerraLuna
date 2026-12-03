@@ -256,7 +256,7 @@ export function evaluateFunction(
         { label: '月球太阳日', value: `${result.periodHours.toFixed(1)} h` },
         {
           label: '积分采样',
-          value: `${result.sampleCount} 点 · ${result.sampleStepHours.toFixed(1)} h`,
+          value: `${result.sampleCount} 点　${result.sampleStepHours.toFixed(1)} h`,
         },
         { label: '日照比例', value: `${(result.fraction * 100).toFixed(1)}%` },
       ];

@@ -42,7 +42,6 @@ export function FunctionSelector({
 }: FunctionSelectorProps) {
   const body = definition.body;
   const bodyDefinitions = definitionsForBody(body);
-  const axisMeta = AXIS_MODES.find((item) => item.mode === axisMode);
   const isField = definition.chart === 'field';
 
   return (
@@ -80,39 +79,28 @@ export function FunctionSelector({
         >
           {bodyDefinitions.map((item) => (
             <option key={item.id} value={item.id}>
-              {item.name} · {item.symbol}
+              {item.name}（{item.symbol}）
             </option>
           ))}
         </select>
       </label>
-      <p className="fn-summary">{definition.summary}</p>
-
-      {isField ? (
-        <p className="fn-axis-hint fn-axis-hint--field">
-          {body === 'moon'
-            ? '二维图谱：横轴为太阳视黄经（覆盖全年，决定季节），纵轴为月球地方真太阳时（覆盖一个月球太阳日）。日期与时刻不再合并为一个变量。'
-            : '二维图谱：横轴为太阳视黄经（覆盖全年，决定季节），纵轴为地方真太阳时（覆盖一昼夜）。日期与时刻不再合并为一个变量。'}
-        </p>
-      ) : (
-        <>
-          <div className="time-tabs fn-axis-tabs" role="tablist" aria-label="横坐标模式">
-            {AXIS_MODES.map((item) => (
-              <button
-                key={item.mode}
-                type="button"
-                role="tab"
-                aria-selected={axisMode === item.mode}
-                className={`time-tabs__btn${axisMode === item.mode ? ' is-active' : ''}`}
-                onClick={() => onAxisModeChange(item.mode)}
-                title={item.hint}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <p className="fn-axis-hint">横坐标：{axisMeta?.hint}</p>
-        </>
-      )}
+      {!isField ? (
+        <div className="time-tabs fn-axis-tabs" role="tablist" aria-label="横坐标模式">
+          {AXIS_MODES.map((item) => (
+            <button
+              key={item.mode}
+              type="button"
+              role="tab"
+              aria-selected={axisMode === item.mode}
+              className={`time-tabs__btn${axisMode === item.mode ? ' is-active' : ''}`}
+              onClick={() => onAxisModeChange(item.mode)}
+              title={item.hint}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {!isField && axisMode === 'time' ? (
         <label className="field fn-field">

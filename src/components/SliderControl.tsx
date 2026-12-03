@@ -140,13 +140,9 @@ export function SliderControl({
           })}
         </span>
         <span className="slider-field__hint">
-          当前月相 {phase} · 照亮 {illuminated.toFixed(1)}%
+          当前月相 {phase}　照亮 {illuminated.toFixed(1)}%
         </span>
       </label>
-
-      <p className="slider-note">
-        两个滑块都反解同一时刻：改月相只会在当前朔望月内移动日期，黄经随之连续变化（不跨月跳变）。
-      </p>
     </div>
   );
 }

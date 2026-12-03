@@ -15,7 +15,7 @@ import { useElementSize } from '../hooks/useElementSize';
 import { COLOR_GRID, COLOR_INK_SOFT } from './chartColors';
 import { utcDateString, utcTimeString } from '../utils/format';
 
-const MARGIN = { left: 56, right: 16, top: 20, bottom: 48 };
+const MARGIN = { left: 56, right: 56, top: 20, bottom: 48 };
 const MIN_SVG_WIDTH = 320;
 const MIN_SVG_HEIGHT = 260;
 
@@ -300,9 +300,9 @@ export function FunctionChart({
   const readout =
     displayX == null
       ? '移动鼠标或点击曲线查看数值'
-      : `${formatAxisX(displayX)} · ${definition.symbol} = ${
+      : `${formatAxisX(displayX)}　${definition.symbol} = ${
           displayY == null ? '—' : displayY.toFixed(definition.yDigits)
-        } ${definition.yUnit}${hoverX == null && currentNote ? ` · ${currentNote}` : ''}`;
+        } ${definition.yUnit}${hoverX == null && currentNote ? `　${currentNote}` : ''}`;
 
   const curvePath = (points: SeriesPoint[]): string =>
     points
@@ -339,7 +339,7 @@ export function FunctionChart({
             －
           </button>
           <button type="button" title="重置视图" onClick={resetView}>
-            ⟲
+            重置
           </button>
         </div>
       </div>
@@ -583,7 +583,7 @@ export function FunctionChart({
                 x2={sx(currentX)}
                 y1={MARGIN.top}
                 y2={MARGIN.top + plotHeight}
-                stroke="#5f7a84"
+                stroke="var(--accent)"
                 strokeWidth={1}
                 strokeDasharray="4 3"
                 opacity={0.7}
@@ -593,7 +593,7 @@ export function FunctionChart({
                   cx={sx(currentX)}
                   cy={sy(currentY)}
                   r={4}
-                  fill="#5f7a84"
+                  fill="var(--accent)"
                   stroke="var(--paper)"
                   strokeWidth={1.4}
                 />

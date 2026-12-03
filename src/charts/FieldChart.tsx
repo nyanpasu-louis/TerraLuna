@@ -6,7 +6,7 @@ import { useElementSize } from '../hooks/useElementSize';
 import { COLOR_GRID, COLOR_INK_SOFT } from './chartColors';
 import { ALTITUDE_GRADIENT, ALTITUDE_TICKS, altitudeColor } from './fieldColors';
 
-const MARGIN = { left: 56, right: 16, top: 20, bottom: 62 };
+const MARGIN = { left: 56, right: 56, top: 20, bottom: 62 };
 const MIN_SVG_WIDTH = 320;
 const MIN_SVG_HEIGHT = 280;
 const X_MAX = 360;
@@ -113,10 +113,10 @@ export function FieldChart({
   const hoverValue = hover ? sampleField(field, hover.x, hover.hours) : null;
 
   const readout = hover
-    ? `λ☉ ${hover.x.toFixed(1)}° · T ${formatSolarHours(hover.hours)} · h = ${
+    ? `λ☉ ${hover.x.toFixed(1)}°　T ${formatSolarHours(hover.hours)}　h = ${
         hoverValue == null ? '—' : hoverValue.toFixed(definition.yDigits)
       } ${definition.yUnit}`
-    : `当前 λ☉ ${currentX.toFixed(1)}° · T ${formatSolarHours(currentHours)} · h = ${currentValue.toFixed(
+    : `当前 λ☉ ${currentX.toFixed(1)}°　T ${formatSolarHours(currentHours)}　h = ${currentValue.toFixed(
         definition.yDigits,
       )} ${definition.yUnit}`;
 

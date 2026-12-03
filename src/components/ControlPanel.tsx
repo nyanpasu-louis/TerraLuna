@@ -1,7 +1,6 @@
 import type { AstronomicalState } from '../types/astronomy';
 import type { DisplaySettings } from '../types/map';
 import { GRID_INTERVAL_OPTIONS, LAT_LIMIT_OPTIONS } from '../config';
-import type { FunctionDefinition } from '../functions/types';
 import { formatAngle360, formatGeo, formatSigned, utcDateString, utcTimeString } from '../utils/format';
 import { TimeController, type TimeControllerProps } from './TimeController';
 
@@ -12,14 +11,12 @@ export interface ControlPanelProps
   > {
   state: AstronomicalState;
   settings: DisplaySettings;
-  functionDefinition: FunctionDefinition;
   onSettingsChange: (patch: Partial<DisplaySettings>) => void;
 }
 
 export function ControlPanel({
   state,
   settings,
-  functionDefinition,
   onSettingsChange,
   ...timeProps
 }: ControlPanelProps) {
@@ -71,6 +68,28 @@ export function ControlPanel({
             }
           />
           <span>显示可见月（地）区域</span>
+        </label>
+
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={settings.showGlobeGraticule}
+            onChange={(event) =>
+              onSettingsChange({ showGlobeGraticule: event.target.checked })
+            }
+          />
+          <span>显示三维经纬网</span>
+        </label>
+
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={settings.showGlobeAxis}
+            onChange={(event) =>
+              onSettingsChange({ showGlobeAxis: event.target.checked })
+            }
+          />
+          <span>显示自转轴 / 自转方向</span>
         </label>
 
         <label className="field">
@@ -158,20 +177,6 @@ export function ControlPanel({
         </dl>
       </section>
 
-      <div className="precision-note">
-        <p>
-          地图采用墨卡托投影，东经为正。太阳高度角 ≥&nbsp;0° 判定为白昼；晨昏过渡区位于日照边界两侧各 6°。
-        </p>
-        <p>
-          太阳位置采用 Meeus 低精度历表；月球星历与姿态基于 IAU 2000 主要周期项，为近似模型。
-          太阳黄经以春分点为 0° 向东递增；地球与月球照亮比例按 (1&nbsp;+&nbsp;cos&nbsp;相位角)&nbsp;/&nbsp;2
-          计算，结果互补、总和为 100%。
-        </p>
-        <div className="fn-model">
-          <p>{functionDefinition.coordinateSystem}</p>
-          <p>{functionDefinition.modelNote}</p>
-        </div>
-      </div>
     </aside>
   );
 }

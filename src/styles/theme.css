@@ -1,4 +1,4 @@
-/* Morandi theme: muted, low-saturation color blocks with no border lines. */
+/* Quiet neutral surfaces with a restrained blue accent. */
 
 @font-face {
   font-family: 'Google Sans';
@@ -30,36 +30,41 @@
 }
 
 :root {
-  /* Soft off-white neutrals keep the page bright without stark white. */
-  --page-bg: #f7f7f5;
-  --paper: #fffefa;
-  --surface: #f1f1ed;
-  --surface-strong: #e7e8e4;
-  --paper-rgb: 255, 254, 250;
-  --surface-rgb: 241, 241, 237;
-  --ink-rgb: 74, 74, 71;
-  --ink: #4a4a47;
-  --ink-soft: #8b857c;
+  color-scheme: light;
 
-  /* Shape + elevation tokens replace border lines. */
-  --radius-lg: 16px;
-  --radius: 12px;
-  --radius-sm: 8px;
+  --font-small: 0.75rem;
+  --font-body: 0.875rem;
+  --font-heading: 1rem;
+  --font-display: 1.35rem;
+
+  --page-bg: #f5f6f7;
+  --paper: #f5f6f7;
+  --surface: #f5f6f7;
+  --surface-strong: #e8edef;
+  --paper-rgb: 245, 246, 247;
+  --surface-rgb: 245, 246, 247;
+  --ink-rgb: 34, 42, 47;
+  --ink: #222a2f;
+  --ink-soft: #68757d;
+  --line: #c7d1d5;
+  --line-strong: #75949c;
+
+  --radius-lg: 10px;
+  --radius: 8px;
+  --radius-sm: 6px;
   --radius-xs: 4px;
-  --shadow-soft: 0 1px 3px rgba(74, 74, 71, 0.07);
-
-  /* Dusty blue accent, sage land, clay highlights. */
-  --accent: #6f8b96;
+  --accent: #75949c;
+  --range-thumb: #ffffff;
 
   --ocean: #c8d3d8;
   --land: #b9c4b2;
   --coast: #8d9a97;
 
-  --moon-base: #e8e5df;
-  --mare: #aba59c;
-  --mare-line: #8a857c;
-  --crater-fill: #dedad3;
-  --crater-line: #a6a197;
+  --moon-base: #e8e9e7;
+  --mare: #b7b9b5;
+  --mare-line: #929792;
+  --crater-fill: #dedfdb;
+  --crater-line: #a6aaa5;
 
   --terminator: #b5867b;
   --terminator-soft: #ebdfda;
@@ -69,11 +74,11 @@
   --moon-mark-line: #837c70;
   --earth-mark: #a9c0b8;
   --earth-mark-line: #58705f;
-  --graticule: #cfcac1;
-  --equator: #b2ab9f;
-  --grid-dashed: #9e978c;
+  --graticule: #c8d0d2;
+  --equator: #a8b4b7;
+  --grid-dashed: #909da1;
   --sun: #d8b184;
-  --sun-deep: #b98f63;
+  --sun-deep: #a97945;
   --selected: #b5867b;
   --chart-grid: rgba(158, 151, 140, 0.45);
   --chart-ink-soft: rgba(139, 133, 124, 0.9);
@@ -83,17 +88,19 @@
   color-scheme: dark;
 
   --page-bg: #171b1e;
-  --paper: #202629;
-  --surface: #292f33;
-  --surface-strong: #363e42;
-  --paper-rgb: 32, 38, 41;
-  --surface-rgb: 41, 47, 51;
-  --ink-rgb: 226, 231, 232;
-  --ink: #e2e7e8;
-  --ink-soft: #aab4b7;
+  --paper: #1f2528;
+  --surface: #252c30;
+  --surface-strong: #30393e;
+  --paper-rgb: 31, 37, 40;
+  --surface-rgb: 37, 44, 48;
+  --ink-rgb: 230, 235, 236;
+  --ink: #e6ebec;
+  --ink-soft: #aab5b9;
+  --line: #2d3539;
+  --line-strong: #3a4449;
 
-  --shadow-soft: 0 1px 5px rgba(0, 0, 0, 0.28);
-  --accent: #91b4c0;
+  --accent: #4F6F7B;
+  --range-thumb: var(--accent);
 
   --ocean: #34434a;
   --land: #65796c;
@@ -116,7 +123,7 @@
   --equator: #8b989b;
   --grid-dashed: #9aa6a9;
   --sun: #e4c28e;
-  --sun-deep: #bb925f;
+  --sun-deep: #d5aa77;
   --selected: #d29a8c;
   --chart-grid: rgba(170, 182, 186, 0.24);
   --chart-ink-soft: rgba(188, 198, 201, 0.86);

@@ -10,13 +10,14 @@ import { EarthMap } from './components/EarthMap';
 import { MoonMap } from './components/MoonMap';
 import { GlobePanel } from './components/GlobePanel';
 import { FunctionLab } from './charts/FunctionLab';
-import { functionDefinition, type FunctionDefinition } from './functions';
 
 const INITIAL_SETTINGS: DisplaySettings = {
   showGraticule: true,
   showTerminator: true,
   showSubBody: true,
   showBodyVisibility: true,
+  showGlobeGraticule: true,
+  showGlobeAxis: true,
   gridIntervalDeg: 30,
   latLimitDeg: 80,
 };
@@ -34,9 +35,6 @@ export default function App() {
   const [themePreference, setThemePreference] = useState<ThemePreference>('system');
   const [systemTheme, setSystemTheme] = useState<ColorTheme>(browserColorTheme);
   const [settings, setSettings] = useState<DisplaySettings>(INITIAL_SETTINGS);
-  const [activeFunction, setActiveFunction] = useState<FunctionDefinition>(() =>
-    functionDefinition('earthDaylight'),
-  );
   // A single selection per body, shared by its Mercator map and its 3D globe.
   const [selected, setSelected] = useState<Record<BodyKind, GeoPoint | null>>({
     earth: null,
@@ -104,7 +102,6 @@ export default function App() {
         <ControlPanel
           state={state}
           settings={settings}
-          functionDefinition={activeFunction}
           onSettingsChange={updateSettings}
           date={date}
           playing={playing}
@@ -132,21 +129,22 @@ export default function App() {
             selected={selected.moon}
             onSelectedChange={(point) => selectPoint('moon', point)}
           />
-          <GlobePanel state={state} selected={selected} onSelect={selectPoint} />
+          <GlobePanel
+            state={state}
+            selected={selected}
+            onSelect={selectPoint}
+            showGraticule={settings.showGlobeGraticule}
+            showAxis={settings.showGlobeAxis}
+          />
           <FunctionLab
             state={state}
             simTimeMs={simTimeMs}
             onTimeChange={(next) => setSimTimeMs(next.getTime())}
             selected={selected}
             onSelect={selectPoint}
-            onDefinitionChange={setActiveFunction}
           />
         </div>
       </main>
-
-      <footer className="app-footer">
-      
-      </footer>
     </div>
   );
 }

@@ -147,7 +147,7 @@ function buildDomain(
       max: 360,
       ticks: angleTicks(),
       label: '太阳视黄经 λ☉',
-      subLabel: '0° 春分 · 90° 夏至 · 180° 秋分 · 270° 冬至 · 360° 春分',
+      subLabel: '0° 春分　90° 夏至　180° 秋分　270° 冬至　360° 春分',
     };
   }
   if (params.mode === 'phase') {
@@ -157,7 +157,7 @@ function buildDomain(
       max: 360,
       ticks: angleTicks(),
       label: '月相周期 P',
-      subLabel: '0° 新月 · 90° 上弦 · 180° 望 · 270° 下弦 · 360° 新月',
+      subLabel: '0° 新月　90° 上弦　180° 望　270° 下弦　360° 新月',
     };
   }
 

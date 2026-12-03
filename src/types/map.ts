@@ -9,6 +9,8 @@ export interface DisplaySettings {
   showSubBody: boolean;
   /** Region from which the other body is above the horizon. */
   showBodyVisibility: boolean;
+  showGlobeGraticule: boolean;
+  showGlobeAxis: boolean;
   /** Degrees between graticule lines. */
   gridIntervalDeg: number;
   /** Absolute latitude limit of the Mercator window (e.g. 85). */

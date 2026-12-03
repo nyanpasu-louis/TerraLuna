@@ -174,7 +174,7 @@ export function GlobeView({
           title="重置视角（双击球体同样有效）"
           aria-label="重置视角"
         >
-          ⟲
+          重置
         </button>
       </div>
 

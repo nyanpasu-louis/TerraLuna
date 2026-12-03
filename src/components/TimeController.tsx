@@ -117,7 +117,7 @@ export function TimeController({
               className={`transport__btn transport__btn--play${playing ? ' is-playing' : ''}`}
               onClick={onTogglePlay}
             >
-              {playing ? '⏸ 暂停' : '⏵ 播放'}
+              {playing ? '⏸ 暂停' : '播放'}
             </button>
             <button
               type="button"
