@@ -87,12 +87,12 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --page-bg: #171b1e;
+  --page-bg: #1f2528;
   --paper: #1f2528;
-  --surface: #252c30;
+  --surface: #1f2528;
   --surface-strong: #30393e;
   --paper-rgb: 31, 37, 40;
-  --surface-rgb: 37, 44, 48;
+  --surface-rgb: 31, 37, 40;
   --ink-rgb: 230, 235, 236;
   --ink: #e6ebec;
   --ink-soft: #aab5b9;
