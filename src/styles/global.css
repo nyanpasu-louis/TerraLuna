@@ -739,7 +739,7 @@ select:focus-visible {
   width: auto;
   padding-inline: 6px;
   font-size: var(--font-small);
-  line-height: normal;
+  line-height: 1.333;
   white-space: nowrap;
 }
 
