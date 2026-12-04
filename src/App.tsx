@@ -116,7 +116,7 @@ export default function App() {
           onNow={() => setSimTimeMs(Date.now())}
         />
 
-        <div className="maps">
+        <div className="workspace">
           <EarthMap
             state={state}
             settings={settings}

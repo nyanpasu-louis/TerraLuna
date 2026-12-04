@@ -317,6 +317,16 @@ export function MapView({
   } ${Math.max(1, size.height) / view.zoom}`;
   const copies = [-map.width, 0, map.width];
   const markerScale = 1 / view.zoom;
+  // Thin longitude labels around 0° when there is too little room between meridians.
+  const longitudeStepPx = (map.width * view.zoom * settings.gridIntervalDeg) / 360;
+  const longitudeLabelStride = Math.ceil(32 / longitudeStepPx);
+  const primeMeridianIndex = Math.round(180 / settings.gridIntervalDeg);
+  const longitudeLabels = graticule.longitudeLabels.filter(({ x, anchor }, index) =>
+    anchor !== 'middle' || (
+      (index - primeMeridianIndex) % longitudeLabelStride === 0 &&
+      Math.min(x, map.width - x) * view.zoom >= 36
+    ),
+  );
 
   const subsolarXY = map.project({ lon: profile.subsolarLonDeg, lat: profile.subsolarLatDeg });
   const oppositeXY = map.project({ lon: opposite.overhead.lon, lat: opposite.overhead.lat });
@@ -449,9 +459,9 @@ export function MapView({
 
       {settings.showGraticule && (
         <svg className="map-layer map-labels" viewBox={viewBox} preserveAspectRatio="none">
-          {graticule.longitudeLabels.map((label, index) => (
+          {longitudeLabels.map((label) => (
             <text
-              key={`ll-${index}`}
+              key={`ll-${label.x}`}
               x={label.x}
               y={label.y}
               textAnchor={label.anchor}

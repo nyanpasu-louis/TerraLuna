@@ -8,7 +8,7 @@ import { ALTITUDE_GRADIENT, ALTITUDE_TICKS, altitudeColor } from './fieldColors'
 
 const MARGIN = { left: 56, right: 56, top: 20, bottom: 62 };
 const MIN_SVG_WIDTH = 320;
-const MIN_SVG_HEIGHT = 280;
+const FALLBACK_SVG_HEIGHT = 280;
 const X_MAX = 360;
 const Y_MAX = 24;
 
@@ -71,8 +71,8 @@ export function FieldChart({
   showContour,
 }: FieldChartProps) {
   const { ref, size } = useElementSize<HTMLDivElement>();
-  const width = Math.max(size.width, MIN_SVG_WIDTH);
-  const height = Math.max(size.height, MIN_SVG_HEIGHT);
+  const width = size.width || MIN_SVG_WIDTH;
+  const height = size.height || FALLBACK_SVG_HEIGHT;
   const plotWidth = Math.max(10, width - MARGIN.left - MARGIN.right);
   const plotHeight = Math.max(10, height - MARGIN.top - MARGIN.bottom);
   const clipId = useId();

@@ -17,7 +17,7 @@ import { utcDateString, utcTimeString } from '../utils/format';
 
 const MARGIN = { left: 56, right: 56, top: 20, bottom: 48 };
 const MIN_SVG_WIDTH = 320;
-const MIN_SVG_HEIGHT = 260;
+const FALLBACK_SVG_HEIGHT = 260;
 
 interface Window2D {
   x0: number;
@@ -117,8 +117,8 @@ export function FunctionChart({
   showMaxMin,
 }: FunctionChartProps) {
   const { ref, size } = useElementSize<HTMLDivElement>();
-  const width = Math.max(size.width, MIN_SVG_WIDTH);
-  const height = Math.max(size.height, MIN_SVG_HEIGHT);
+  const width = size.width || MIN_SVG_WIDTH;
+  const height = size.height || FALLBACK_SVG_HEIGHT;
   const plotWidth = Math.max(10, width - MARGIN.left - MARGIN.right);
   const plotHeight = Math.max(10, height - MARGIN.top - MARGIN.bottom);
 
@@ -327,16 +327,18 @@ export function FunctionChart({
           <button
             type="button"
             title="放大"
+            aria-label="放大"
             onClick={() => zoomAt(MARGIN.left + plotWidth / 2, MARGIN.top + plotHeight / 2, 0.8)}
           >
-            ＋
+            +
           </button>
           <button
             type="button"
             title="缩小"
+            aria-label="缩小"
             onClick={() => zoomAt(MARGIN.left + plotWidth / 2, MARGIN.top + plotHeight / 2, 1.25)}
           >
-            －
+            −
           </button>
           <button type="button" title="重置视图" onClick={resetView}>
             重置

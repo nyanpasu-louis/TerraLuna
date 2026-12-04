@@ -84,24 +84,26 @@ export function TimeController({
 
       {mode === 'clock' ? (
         <>
-          <label className="field">
-            <span className="field__label">日期（UTC）</span>
-            <input
-              type="date"
-              value={utcDateString(date)}
-              onChange={(event) => onChange(replaceDate(date, event.target.value))}
-            />
-          </label>
+          <div className="clock-fields">
+            <label className="field">
+              <span className="field__label">日期（UTC）</span>
+              <input
+                type="date"
+                value={utcDateString(date)}
+                onChange={(event) => onChange(replaceDate(date, event.target.value))}
+              />
+            </label>
 
-          <label className="field">
-            <span className="field__label">时间（UTC）</span>
-            <input
-              type="time"
-              step={1}
-              value={utcTimeString(date)}
-              onChange={(event) => onChange(replaceTime(date, event.target.value))}
-            />
-          </label>
+            <label className="field">
+              <span className="field__label">时间（UTC）</span>
+              <input
+                type="time"
+                step={1}
+                value={utcTimeString(date)}
+                onChange={(event) => onChange(replaceTime(date, event.target.value))}
+              />
+            </label>
+          </div>
 
           <div className="transport">
             <button
@@ -114,10 +116,10 @@ export function TimeController({
             </button>
             <button
               type="button"
-              className={`transport__btn transport__btn--play${playing ? ' is-playing' : ''}`}
+              className="transport__btn transport__btn--play"
               onClick={onTogglePlay}
             >
-              {playing ? '⏸ 暂停' : '播放'}
+              <span className="playback-label">{playing ? '暂停' : '播放'}</span>
             </button>
             <button
               type="button"

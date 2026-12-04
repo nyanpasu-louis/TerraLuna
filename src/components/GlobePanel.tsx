@@ -13,8 +13,7 @@ export interface GlobePanelProps {
 }
 
 /**
- * The two light-half globes are shown one below the other: Earth on top, Moon
- * underneath, so both can be inspected at the same time without switching tabs.
+ * Keep both globes visible so their illuminated hemispheres can be compared.
  */
 export function GlobePanel({
   state,
@@ -31,36 +30,31 @@ export function GlobePanel({
 
       <div className="globe-blocks">
         <div className="globe-block">
-          <h3 className="globe-block__title">地球 3D</h3>
-          <div className="globe-stage">
-            <GlobeView
-              body="earth"
-              state={state}
-              selected={selected.earth}
-              onSelect={(point) => onSelect('earth', point)}
-              active
-              showGraticule={showGraticule}
-              showAxis={showAxis}
-            />
-          </div>
+          <h3 className="globe-block__title">地球</h3>
+          <GlobeView
+            body="earth"
+            state={state}
+            selected={selected.earth}
+            onSelect={(point) => onSelect('earth', point)}
+            active
+            showGraticule={showGraticule}
+            showAxis={showAxis}
+          />
         </div>
 
         <div className="globe-block">
-          <h3 className="globe-block__title">月球 3D</h3>
-          <div className="globe-stage">
-            <GlobeView
-              body="moon"
-              state={state}
-              selected={selected.moon}
-              onSelect={(point) => onSelect('moon', point)}
-              active
-              showGraticule={showGraticule}
-              showAxis={showAxis}
-            />
-          </div>
+          <h3 className="globe-block__title">月球</h3>
+          <GlobeView
+            body="moon"
+            state={state}
+            selected={selected.moon}
+            onSelect={(point) => onSelect('moon', point)}
+            active
+            showGraticule={showGraticule}
+            showAxis={showAxis}
+          />
         </div>
       </div>
-
     </section>
   );
 }

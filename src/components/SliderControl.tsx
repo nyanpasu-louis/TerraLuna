@@ -4,6 +4,8 @@ import { solveTimeForPhaseAge, solveTimeForSolarLongitude } from '../astronomy/t
 import { PHASE_TICKS, phaseNameForAge } from '../data/lunarPhases';
 import { SOLAR_TERM_MAJOR_TICKS, SOLAR_TERMS, solarTermFor } from '../data/solarTerms';
 
+const SOLAR_SLIDER_ENDPOINT = { ...solarTermFor(0), longitudeDeg: 360 };
+
 export interface SliderControlProps {
   date: Date;
   playing: boolean;
@@ -54,7 +56,7 @@ export function SliderControl({
       <div className="slider-status">
         <span className="slider-status__text">{playing ? '时间播放中' : '时间已暂停'}</span>
         <button type="button" className="slider-status__btn" onClick={onTogglePlay}>
-          {playing ? '⏸ 暂停' : '⏵ 继续'}
+          <span className="playback-label">{playing ? '暂停' : '⏵ 继续'}</span>
         </button>
       </div>
 
@@ -76,18 +78,18 @@ export function SliderControl({
           }
         />
         <span className="slider-ticks">
-          {SOLAR_TERMS.map((item) => (
+          {[...SOLAR_TERMS, SOLAR_SLIDER_ENDPOINT].map((item) => (
             <span
-              key={item.name}
+              key={item.longitudeDeg}
               className={`slider-ticks__mark${item.longitudeDeg % 90 === 0 ? ' is-major' : ''}`}
               style={{ left: `${(item.longitudeDeg / 360) * 100}%` }}
             />
           ))}
-          {SOLAR_TERM_MAJOR_TICKS.map((item) => {
+          {[...SOLAR_TERM_MAJOR_TICKS, SOLAR_SLIDER_ENDPOINT].map((item) => {
             const percent = (item.longitudeDeg / 360) * 100;
             return (
               <span
-                key={`label-${item.name}`}
+                key={`label-${item.longitudeDeg}`}
                 className="slider-ticks__label"
                 style={{ left: `${percent}%`, transform: tickShift(percent) }}
               >

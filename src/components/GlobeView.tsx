@@ -147,35 +147,9 @@ export function GlobeView({
   }, [selected, state, body]);
 
   return (
-    <div className={`globe-view${active ? '' : ' is-inactive'}`} ref={holderRef}>
-      {failed && <div className="globe-fallback">此设备不支持 WebGL，无法显示三维模型。</div>}
-
-      <div className="globe-toolbar">
-        <button
-          type="button"
-          onClick={() => sceneRef.current?.zoomBy(1.3)}
-          title="缩小"
-          aria-label="缩小"
-        >
-          −
-        </button>
-        <span className="map-toolbar__zoom">{zoom.toFixed(1)}×</span>
-        <button
-          type="button"
-          onClick={() => sceneRef.current?.zoomBy(1 / 1.3)}
-          title="放大"
-          aria-label="放大"
-        >
-          +
-        </button>
-        <button
-          type="button"
-          onClick={() => sceneRef.current?.reset()}
-          title="重置视角（双击球体同样有效）"
-          aria-label="重置视角"
-        >
-          重置
-        </button>
+    <div className={`globe-view${active ? '' : ' is-inactive'}`}>
+      <div className="globe-stage" ref={holderRef}>
+        {failed && <div className="globe-fallback">此设备不支持 WebGL，无法显示三维模型。</div>}
       </div>
 
       {readout && (
@@ -230,7 +204,36 @@ export function GlobeView({
         </div>
       )}
 
-      <CoordinateDisplay point={hover} />
+      <div className="globe-view__controls">
+        <CoordinateDisplay point={hover} />
+        <div className="globe-toolbar">
+          <button
+            type="button"
+            onClick={() => sceneRef.current?.zoomBy(1.3)}
+            title="缩小"
+            aria-label="缩小"
+          >
+            −
+          </button>
+          <span className="map-toolbar__zoom">{zoom.toFixed(1)}×</span>
+          <button
+            type="button"
+            onClick={() => sceneRef.current?.zoomBy(1 / 1.3)}
+            title="放大"
+            aria-label="放大"
+          >
+            +
+          </button>
+          <button
+            type="button"
+            onClick={() => sceneRef.current?.reset()}
+            title="重置视角（双击球体同样有效）"
+            aria-label="重置视角"
+          >
+            重置
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

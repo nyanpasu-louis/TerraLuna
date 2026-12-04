@@ -36,13 +36,22 @@
   --font-body: 0.875rem;
   --font-heading: 1rem;
   --font-display: 1.35rem;
+  --font-technical: 'Noto Sans', monospace;
+  --font-formula: 'Cascadia Code', monospace;
+  --font-numeric: 'JetBrains Mono', var(--font-technical);
+
+  --layout-max: 1600px;
+  --page-gutter: 24px;
+  --panel-gap: 16px;
+  --panel-inset: 16px;
+  --control-height: 36px;
+  --toolbar-button-size: 26px;
 
   --page-bg: #f5f6f7;
   --paper: #f5f6f7;
   --surface: #f5f6f7;
   --surface-strong: #e8edef;
   --paper-rgb: 245, 246, 247;
-  --surface-rgb: 245, 246, 247;
   --ink-rgb: 34, 42, 47;
   --ink: #222a2f;
   --ink-soft: #68757d;
@@ -54,6 +63,9 @@
   --radius-sm: 6px;
   --radius-xs: 4px;
   --accent: #75949c;
+  --focus: #50717b;
+  --accent-text: #465f67;
+  --control-line: #87969d;
   --range-thumb: #ffffff;
 
   --ocean: #c8d3d8;
@@ -81,25 +93,27 @@
   --sun-deep: #a97945;
   --selected: #b5867b;
   --chart-grid: rgba(158, 151, 140, 0.45);
-  --chart-ink-soft: rgba(139, 133, 124, 0.9);
+  --chart-ink-soft: var(--ink-soft);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --page-bg: #1f2528;
-  --paper: #1f2528;
-  --surface: #1f2528;
-  --surface-strong: #30393e;
-  --paper-rgb: 31, 37, 40;
-  --surface-rgb: 31, 37, 40;
+  --paper-rgb: 27, 27, 27;
+  --page-bg: rgb(var(--paper-rgb));
+  --paper: var(--page-bg);
+  --surface: var(--page-bg);
+  --surface-strong: #2b2b2b;
   --ink-rgb: 230, 235, 236;
   --ink: #e6ebec;
   --ink-soft: #aab5b9;
-  --line: #2d3539;
-  --line-strong: #3a4449;
+  --line: #484848;
+  --line-strong: #626262;
 
   --accent: #4F6F7B;
+  --focus: #91b0bc;
+  --accent-text: #a9c4cf;
+  --control-line: #808080;
   --range-thumb: var(--accent);
 
   --ocean: #34434a;
@@ -126,5 +140,5 @@
   --sun-deep: #d5aa77;
   --selected: #d29a8c;
   --chart-grid: rgba(170, 182, 186, 0.24);
-  --chart-ink-soft: rgba(188, 198, 201, 0.86);
+  --chart-ink-soft: var(--ink-soft);
 }

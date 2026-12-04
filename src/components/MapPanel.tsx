@@ -55,20 +55,22 @@ export function MapPanel({
 
   const oppositeName = body === 'earth' ? '月球' : '地球';
   // The Sun is always shown on this map, so its geometry is always reported.
-  const sunSummary = [
-    `太阳直射点 ${formatGeo(sun.overhead.lat, sun.overhead.lon)}`,
-    `可见太阳区域半径 ${sun.capRadiusDeg.toFixed(3)}°`,
+  const summary = [
+    { label: '太阳直射点', value: formatGeo(sun.overhead.lat, sun.overhead.lon) },
+    { label: '可见太阳区域半径', value: `${sun.capRadiusDeg.toFixed(3)}°` },
   ];
-
-  // The other body's geometry follows the "对天视点" switches.
-  const oppositeSummary = [
-    ...(settings.showSubBody
-      ? [`${oppositeName}直射点 ${formatGeo(opposite.overhead.lat, opposite.overhead.lon)}`]
-      : []),
-    ...(settings.showBodyVisibility
-      ? [`可见${oppositeName}区域半径 ${opposite.capRadiusDeg.toFixed(3)}°`]
-      : []),
-  ];
+  if (settings.showSubBody) {
+    summary.push({
+      label: `${oppositeName}直射点`,
+      value: formatGeo(opposite.overhead.lat, opposite.overhead.lon),
+    });
+  }
+  if (settings.showBodyVisibility) {
+    summary.push({
+      label: `可见${oppositeName}区域半径`,
+      value: `${opposite.capRadiusDeg.toFixed(3)}°`,
+    });
+  }
 
   return (
     <section className="map-panel">
@@ -90,6 +92,15 @@ export function MapPanel({
         onSelect={select}
         onInspect={inspect}
       />
+
+      <dl className="readout map-panel__foot">
+        {summary.map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {inspection && (
         <div className="map-details">
@@ -133,19 +144,6 @@ export function MapPanel({
           </div>
         </div>
       )}
-
-      <footer className="map-panel__foot">
-        {sunSummary.map((summary) => (
-          <span key={summary} className="map-panel__foot-line">
-            {summary}
-          </span>
-        ))}
-        {oppositeSummary.map((summary) => (
-          <span key={summary} className="map-panel__foot-line">
-            {summary}
-          </span>
-        ))}
-      </footer>
     </section>
   );
 }

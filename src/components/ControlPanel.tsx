@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react';
 import type { AstronomicalState } from '../types/astronomy';
 import type { DisplaySettings } from '../types/map';
 import { GRID_INTERVAL_OPTIONS, LAT_LIMIT_OPTIONS } from '../config';
 import { formatAngle360, formatGeo, formatSigned, utcDateString, utcTimeString } from '../utils/format';
 import { TimeController, type TimeControllerProps } from './TimeController';
+
+const NARROW_LAYOUT = '(max-width: 720px)';
 
 export interface ControlPanelProps
   extends Omit<
@@ -20,6 +23,15 @@ export function ControlPanel({
   onSettingsChange,
   ...timeProps
 }: ControlPanelProps) {
+  const [narrowLayout, setNarrowLayout] = useState(() => window.matchMedia(NARROW_LAYOUT).matches);
+
+  useEffect(() => {
+    const media = window.matchMedia(NARROW_LAYOUT);
+    const updateLayout = () => setNarrowLayout(media.matches);
+    media.addEventListener('change', updateLayout);
+    return () => media.removeEventListener('change', updateLayout);
+  }, []);
+
   return (
     <aside className="control-panel">
       <TimeController
@@ -29,8 +41,8 @@ export function ControlPanel({
         illuminatedFraction={state.moon.illuminatedFraction}
       />
 
-      <section className="control-group">
-        <h2 className="control-group__title">地图控制</h2>
+      <details className="control-group" open={!narrowLayout}>
+        <summary className="control-group__title control-group__summary">地图控制</summary>
 
         <label className="toggle">
           <input
@@ -123,10 +135,10 @@ export function ControlPanel({
             ))}
           </select>
         </label>
-      </section>
+      </details>
 
-      <section className="control-group">
-        <h2 className="control-group__title">天文参数</h2>
+      <details className="control-group" open={!narrowLayout}>
+        <summary className="control-group__title control-group__summary">天文参数</summary>
         <dl className="param-list">
           <div>
             <dt>儒略日 （JD）</dt>
@@ -175,8 +187,7 @@ export function ControlPanel({
             <dd>{Math.round(state.moon.position.distanceKm).toLocaleString('en-US')} km</dd>
           </div>
         </dl>
-      </section>
-
+      </details>
     </aside>
   );
 }
