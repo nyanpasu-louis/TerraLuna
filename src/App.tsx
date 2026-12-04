@@ -32,7 +32,7 @@ export default function App() {
   const [simTimeMs, setSimTimeMs] = useState(() => Date.now());
   const [playing, setPlaying] = useState(false);
   const [stepSeconds, setStepSeconds] = useState(DEFAULT_STEP_SECONDS);
-  const [themePreference, setThemePreference] = useState<ThemePreference>('system');
+  const [themePreference, setThemePreference] = useState<ThemePreference>('light');
   const [systemTheme, setSystemTheme] = useState<ColorTheme>(browserColorTheme);
   const [settings, setSettings] = useState<DisplaySettings>(INITIAL_SETTINGS);
   // A single selection per body, shared by its Mercator map and its 3D globe.
