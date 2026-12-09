@@ -487,7 +487,7 @@ function App() {
         </div>
         <div className="model">
           <button onClick={() => setInfo(!info)} aria-expanded={info}>
-            {noon ? "理想正午几何" : "近似解析星历"} <span>ⓘ</span>
+            {noon ? "Github @nyampasu-louis" : "Github @nyampasu-louis"} <span>ⓘ</span>
           </button>
           {info && (
             <p>
