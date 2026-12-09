@@ -1,0 +1,191 @@
+/* 输入行与滑块标签 */
+.line,
+.slider label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+/* 时间与正午标签页 */
+.controls > .tabs {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+/* 高级设置按钮 */
+.advanced-settings > button {
+  color: var(--muted);
+}
+/* 时间与正午控制面板 */
+.controls {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--footer-space);
+  font:
+    14px/1.5 GenRyuMin2TC-M,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.controls > * {
+  flex-shrink: 0;
+}
+/* 模式控件组 */
+.mode-controls {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+}
+/* 输入行与滑块标签 */
+.line,
+.slider label {
+  min-height: 40px;
+}
+/* 控制项分隔线 */
+.line {
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 40%, transparent);
+}
+/* 行内输入框与下拉框 */
+.line input,
+.line select {
+  min-width: 0;
+  max-width: 68%;
+  padding: 0;
+  text-align: right;
+}
+/* 日期与时刻输入框 */
+.line input:is([type="date"], [type="time"]) {
+  width: 9em;
+}
+.line input::-webkit-calendar-picker-indicator {
+  width: 1em;
+  height: 1em;
+  margin-inline-start: 0.5em;
+  padding: 0;
+}
+/* 数值输入框 */
+.line input[type="number"],
+.slider input[type="number"] {
+  width: 78px;
+}
+/* 播放控制行 */
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 8px;
+}
+/* 播放行按钮与倍速框 */
+.transport button,
+.transport select {
+  display: block;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px dashed var(--muted);
+  line-height: 20px;
+  white-space: nowrap;
+}
+/* 播放与暂停按钮 */
+.transport .transport-play {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+.transport .transport-play:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+}
+/* 播放倍速选择器 */
+.transport-speed {
+  position: relative;
+}
+.transport .transport-speed select {
+  appearance: none;
+  padding-inline-end: 20px;
+}
+.transport-speed::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+@media (1001px <= width <= 1240px), (width <= 340px) {
+  /* 播放控制行 */
+  .transport {
+    gap: 3px;
+    font-size: 12px;
+  }
+  /* 播放行按钮与倍速框 */
+  .transport button,
+  .transport select {
+    padding-inline: 3px;
+  }
+}
+/* 高级设置入口区域 */
+.advanced-settings {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+/* 高级设置按钮 */
+.advanced-settings > button {
+  font:
+    12px/18px GenRyuMin2TC-M,
+    serif;
+}
+/* 高级设置浮窗 */
+.advanced-settings-panel {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: calc(100% - 4px);
+  padding: 8px 12px;
+  border: 1px dashed var(--muted);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(5px);
+  text-align: left;
+}
+.advanced-settings-panel .line:last-child {
+  border-bottom: 0;
+}
+/* 正午角度控件 */
+.slider {
+  margin: 0 0 16px;
+}
+/* 正午角度滑块 */
+.slider input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: var(--curve);
+  margin: 0;
+}
+/* 正午角度输入框 */
+.slider input {
+  text-align: right;
+}
+/* 输入错误提示 */
+output[role="alert"] {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  /* 时间与正午控制面板 */
+  .controls {
+    grid-column: 1/-1;
+    border-top: 1px dashed var(--rule);
+  }
+}
+@media (min-width: 1001px) {
+  /* 时间与正午控制面板 */
+  .controls {
+    overflow-y: auto;
+  }
+}

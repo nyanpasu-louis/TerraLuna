@@ -1,5 +1,5 @@
-import type { LunarOrientation } from '../types/astronomy';
-import type { GeoPoint, Matrix3, Vector3 } from '../types/coordinates';
+import type { LunarOrientation } from "../types/astronomy";
+import type { GeoPoint, Matrix3, Vector3 } from "../types/coordinates";
 import {
   basisMatrix,
   cross,
@@ -7,7 +7,7 @@ import {
   normalize360,
   transposeMatrix,
   vectorToSpherical,
-} from './coordinateTransform';
+} from "./coordinateTransform";
 
 /**
  * Lunar orientation: IAU 2000 (Report of the IAU WG on Cartographic Coordinates
@@ -54,7 +54,10 @@ const NUT_PREC_PM = [
   0.0052, 0.004, 0.0019, -0.0044,
 ];
 
-function sumSines(coefficients: readonly number[], argumentsRad: number[]): number {
+function sumSines(
+  coefficients: readonly number[],
+  argumentsRad: number[],
+): number {
   let total = 0;
   for (let i = 0; i < coefficients.length; i += 1) {
     total += coefficients[i] * Math.sin(argumentsRad[i]);
@@ -70,12 +73,13 @@ export function computeLunarOrientation(jd: number): LunarOrientation {
     deg2rad(normalize360(constant + rate * T)),
   );
 
-  const poleRaDeg =
-    269.9949 + 0.0031 * T + sumSines(NUT_PREC_RA, argsRad);
-  const poleDecDeg =
-    66.5392 + 0.013 * T + sumSines(NUT_PREC_DEC, argsRad);
+  const poleRaDeg = 269.9949 + 0.0031 * T + sumSines(NUT_PREC_RA, argsRad);
+  const poleDecDeg = 66.5392 + 0.013 * T + sumSines(NUT_PREC_DEC, argsRad);
   const primeMeridianDeg = normalize360(
-    38.3213 + 13.17635815 * d - 1.4e-12 * d * d + sumSines(NUT_PREC_PM, argsRad),
+    38.3213 +
+      13.17635815 * d -
+      1.4e-12 * d * d +
+      sumSines(NUT_PREC_PM, argsRad),
   );
 
   const ra0 = deg2rad(poleRaDeg);
@@ -110,11 +114,38 @@ export function computeLunarOrientation(jd: number): LunarOrientation {
     z: -sinW * node.z + cosW * perpendicular.z,
   };
 
-  const bodyToInertial: Matrix3 = basisMatrix(xAxis, yAxis, pole);
+  // IAU pole and W are referred to J2000. Rotate the entire triad into
+  // the mean equator/equinox of date used by both orbital series.
+  const zeta = deg2rad(
+    (2306.2181 * T + 0.30188 * T * T + 0.017998 * T * T * T) / 3600,
+  );
+  const theta = deg2rad(
+    (2004.3109 * T - 0.42665 * T * T - 0.041833 * T * T * T) / 3600,
+  );
+  const z = deg2rad(
+    (2306.2181 * T + 1.09468 * T * T + 0.018203 * T * T * T) / 3600,
+  );
+  function ofDate(v: Vector3): Vector3 {
+    const x = Math.cos(zeta) * v.x - Math.sin(zeta) * v.y;
+    const y = Math.sin(zeta) * v.x + Math.cos(zeta) * v.y;
+    const b = Math.cos(theta) * x - Math.sin(theta) * v.z;
+    return {
+      x: Math.cos(z) * b - Math.sin(z) * y,
+      y: Math.sin(z) * b + Math.cos(z) * y,
+      z: Math.sin(theta) * x + Math.cos(theta) * v.z,
+    };
+  }
+  const poleDate = ofDate(pole),
+    angles = vectorToSpherical(poleDate);
+  const bodyToInertial: Matrix3 = basisMatrix(
+    ofDate(xAxis),
+    ofDate(yAxis),
+    poleDate,
+  );
 
   return {
-    poleRaDeg,
-    poleDecDeg,
+    poleRaDeg: normalize360(angles.lonDeg),
+    poleDecDeg: angles.latDeg,
     primeMeridianDeg,
     bodyToInertial,
     inertialToBody: transposeMatrix(bodyToInertial),

@@ -1,5 +1,11 @@
-import type { AstronomicalState } from '../types/astronomy';
-import type { GeoPoint } from '../types/coordinates';
+import { greenwichMeanSiderealTimeDeg } from "./earthRotation";
+import type {
+  SolarPosition,
+  LunarPosition,
+  LunarOrientation,
+} from "../types/astronomy";
+import type { AstronomicalState } from "../types/astronomy";
+import type { GeoPoint } from "../types/coordinates";
 import {
   clampUnit,
   dot,
@@ -9,15 +15,15 @@ import {
   rad2deg,
   scale,
   subtract,
-} from './coordinateTransform';
-import { dateToJulianDate, julianCenturies } from './julianDate';
-import { computeLunarPosition } from './lunarPosition';
+} from "./coordinateTransform";
+import { dateToJulianDate, julianCenturies } from "./julianDate";
+import { computeLunarPosition } from "./lunarPosition";
 import {
   computeLunarOrientation,
   selenographicOfDirection,
-} from './lunarOrientation';
-import { computeSolarPosition, solarDirectionVector } from './solarPosition';
-import type { IlluminationProfile } from './illumination';
+} from "./lunarOrientation";
+import { computeSolarPosition, solarDirectionVector } from "./solarPosition";
+import type { IlluminationProfile } from "./illumination";
 
 export const KM_PER_AU = 149_597_870.7;
 
@@ -30,17 +36,44 @@ export const KM_PER_AU = 149_597_870.7;
  */
 export function computeAstronomicalState(date: Date): AstronomicalState {
   const julianDate = dateToJulianDate(date);
-  const solar = computeSolarPosition(julianDate);
+  // UTC to TT for orbital series. UT1 is approximated by UTC for Earth rotation.
+  const leaps = [
+    "2006-01-01",
+    "2009-01-01",
+    "2012-07-01",
+    "2015-07-01",
+    "2017-01-01",
+  ];
+  const tt =
+    julianDate +
+    (64.184 + leaps.filter((d) => date.getTime() >= Date.parse(d)).length) /
+      86400;
+  const solar = computeSolarPosition(tt);
+  solar.gmstDeg = greenwichMeanSiderealTimeDeg(julianDate);
+  solar.greenwichHourAngleDeg = normalize360(
+    solar.gmstDeg - solar.rightAscensionDeg,
+  );
+  solar.subsolarLonDeg = normalize180(-solar.greenwichHourAngleDeg);
+  return {
+    date,
+    julianDate,
+    julianCenturies: julianCenturies(julianDate),
+    ...assembleGeometry(
+      solar,
+      computeLunarPosition(tt),
+      computeLunarOrientation(tt),
+    ),
+  };
+}
 
-  const moonPosition = computeLunarPosition(julianDate);
-  const orientation = computeLunarOrientation(julianDate);
-
+export function assembleGeometry(
+  solar: SolarPosition,
+  moonPosition: LunarPosition,
+  orientation: LunarOrientation,
+) {
   // Direction from the Moon to the Sun, computed as the vector difference so
   // the ~0.15 deg lunar parallax of the Sun is not ignored.
-  const sunFromEarth = scale(
-    solarDirectionVector(solar),
-    solar.distanceAu,
-  );
+  const sunFromEarth = scale(solarDirectionVector(solar), solar.distanceAu);
   const moonFromEarth = scale(
     moonPosition.direction,
     moonPosition.distanceKm / KM_PER_AU,
@@ -58,7 +91,9 @@ export function computeAstronomicalState(date: Date): AstronomicalState {
   // The Earth's own phase as seen from the Moon: the Sun–Earth–Moon angle is
   // the Moon's elongation, so a new moon means a fully lit Earth.
   const elongation = rad2deg(
-    Math.acos(clampUnit(dot(solarDirectionVector(solar), moonPosition.direction))),
+    Math.acos(
+      clampUnit(dot(solarDirectionVector(solar), moonPosition.direction)),
+    ),
   );
   const earthIlluminatedFraction =
     (1 + Math.cos((elongation * Math.PI) / 180)) / 2;
@@ -77,12 +112,11 @@ export function computeAstronomicalState(date: Date): AstronomicalState {
   // Phase age: the Moon's elongation east of the Sun, 0 deg at new moon. The
   // lunar ephemeris is a mean-ecliptic-of-date longitude while the solar one is
   // apparent, but the two differ by < 0.01 deg — far below the slider resolution.
-  const phaseAge = normalize360(moonPosition.eclipticLongitudeDeg - solar.apparentLongitudeDeg);
+  const phaseAge = normalize360(
+    moonPosition.eclipticLongitudeDeg - solar.apparentLongitudeDeg,
+  );
 
   return {
-    date,
-    julianDate,
-    julianCenturies: julianCenturies(julianDate),
     solar,
     earth: {
       subsolarLatDeg: solar.subsolarLatDeg,
@@ -108,10 +142,10 @@ export function computeAstronomicalState(date: Date): AstronomicalState {
 }
 
 export function illuminationProfileFor(
-  state: AstronomicalState,
-  body: 'earth' | 'moon',
+  state: Pick<AstronomicalState, "earth" | "moon" | "solar">,
+  body: "earth" | "moon",
 ): IlluminationProfile {
-  const source = body === 'earth' ? state.earth : state.moon;
+  const source = body === "earth" ? state.earth : state.moon;
   return {
     subsolarLatDeg: source.subsolarLatDeg,
     subsolarLonDeg: source.subsolarLonDeg,
@@ -119,8 +153,8 @@ export function illuminationProfileFor(
 }
 
 export function subsolarPointFor(
-  state: AstronomicalState,
-  body: 'earth' | 'moon',
+  state: Pick<AstronomicalState, "earth" | "moon" | "solar">,
+  body: "earth" | "moon",
 ): GeoPoint {
   const profile = illuminationProfileFor(state, body);
   return { lon: profile.subsolarLonDeg, lat: profile.subsolarLatDeg };

@@ -1,0 +1,141 @@
+/* Atlas 字体 */
+@font-face {
+  font-family: Atlas;
+  src: url(../fonts/AnthropicSerif-Display-Regular-Static.otf);
+}
+/* GenRyuMin2TC-M 字体 */
+@font-face {
+  font-family: GenRyuMin2TC-M;
+  src: url(../fonts/GenRyuMin2TC-M.otf);
+  font-display: swap;
+}
+/* Code 字体 */
+@font-face {
+  font-family: Code;
+  src: url(../fonts/CascadiaCode.ttf);
+  font-display: swap;
+}
+/* MathText 字体 */
+@font-face {
+  font-family: MathText;
+  src: url(../fonts/STIXTwoText-VariableFont_wght.ttf);
+}
+/* 页面基础样式 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+/* 页面主题与配色 */
+main {
+  --footer-space: 20px;
+  --bg: #f1f0eb;
+  --fg: #273338;
+  --muted: #586568;
+  --rule: #b8bcb7;
+  --accent: #a75e40;
+  --curve: #617f73;
+  --ocean: #a7bec0;
+  --land: #82998d;
+  --coast: #667f78;
+  --mare: #a3a299;
+  --mare-line: #96968e;
+  --crater-line: #737875;
+  --graticule: #455b5b66;
+  --equator: #455b5b99;
+  --sun: #d89360;
+  --sun-deep: #904a2e;
+  --terminator: #b5867b;
+  --selected: #a8583e;
+  --grid-dashed: #87533c;
+  --earth-mark: #84a6a4;
+  --earth-mark-line: #375650;
+  --moon-mark: #e4dfcf;
+  --moon-mark-line: #626a65;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(305px, 1fr);
+  min-height: 100dvh;
+  color: var(--fg);
+  background: var(--bg);
+  font:
+    14px GenRyuMin2TC-M,
+    serif;
+}
+/* 夜间主题 */
+main[data-theme="night"] {
+  --bg: #171d22;
+  --fg: #dce2e2;
+  --muted: #a2adb0;
+  --rule: #475158;
+  --accent: #d0a17c;
+  --curve: #96b3a6;
+  color-scheme: dark;
+}
+/* 标题与段落 */
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+/* 原生表单控件 */
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+input,
+select {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+/* 下拉选项 */
+select option {
+  background: var(--bg);
+}
+/* 原生表单控件 */
+button {
+  padding: 4px 0;
+}
+/* 控件悬停与焦点 */
+button:hover,
+button:focus-visible {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* 数值字重 */
+b {
+  font-weight: 400;
+}
+/* 通用标签页 */
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+.tabs button {
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding: 1px 0 7px;
+}
+.tabs button[aria-pressed="true"] {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+/* MathText 字体 */
+@font-face {
+  font-family: MathText;
+  src: url(../fonts/STIXTwoText-Italic-VariableFont_wght.ttf);
+  font-style: italic;
+}

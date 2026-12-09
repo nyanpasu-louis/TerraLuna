@@ -1,0 +1,108 @@
+/* 图表悬停读数 */
+.analysis output {
+  background: var(--bg);
+}
+.analysis output {
+  color: var(--fg);
+  padding: 4px;
+  font:
+    10px Code,
+    GenRyuMin2TC-M;
+}
+/* 结果大数值 */
+.metric {
+  font: clamp(38px, 3.4vw, 58px)/1.1 Atlas;
+  letter-spacing: 0rem;
+  margin: 28px 0 22px;
+}
+/* 结果数值单位 */
+.metric small {
+  font-size: 0.48em;
+  margin-left: 3px;
+}
+/* 函数分析区 */
+.analysis {
+  position: relative;
+}
+/* 图表标题行 */
+.chart-head {
+  font-size: 12px;
+}
+.chart-head {
+  color: var(--muted);
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+/* 分析范围选择器 */
+.chart-head select {
+  padding: 0;
+}
+/* 函数图表 */
+.chart {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+}
+/* 图表轴刻度 */
+.chart text {
+  font: 9px Code;
+  fill: var(--muted);
+}
+/* 网格线与准线 */
+.grid,
+.cross {
+  stroke: var(--rule);
+  stroke-width: 0.7;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+/* 函数曲线 */
+.curve {
+  stroke: var(--curve);
+  stroke-width: 1.7;
+  fill: none;
+}
+/* 当前值游标 */
+.cursor {
+  stroke: var(--accent);
+  fill: var(--accent);
+}
+.cursor line {
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+/* 参数公式 */
+.formula {
+  position: relative;
+  padding: 20px 0 8px;
+  text-align: center;
+  font-size: 14px;
+  overflow-x: auto;
+}
+/* 热力图色标 */
+.scale {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font: 10px Code;
+}
+.scale i {
+  height: 6px;
+  flex: 1;
+}
+@media (max-width: 720px) {
+  /* 函数图表 */
+  .chart {
+    max-height: 230px;
+  }
+  /* 结果大数值 */
+  .metric {
+    font-size: 46px;
+  }
+}

@@ -1,0 +1,55 @@
+/* 三维光球面板 */
+.sphere {
+  padding: clamp(16px, 1.65vw, 28px);
+  min-width: 0;
+}
+.sphere {
+  display: flex;
+  flex-direction: column;
+}
+/* 光球标题 */
+.sphere h3 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+/* 光球视区 */
+.globe {
+  position: relative;
+  flex: 1;
+  min-height: 195px;
+}
+/* 光球画布 */
+.globe canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+@media (max-width: 1000px) {
+  /* 三维光球面板 */
+  .sphere {
+    padding: 16px;
+  }
+  /* 光球视区 */
+  .globe {
+    min-height: 190px;
+  }
+}
+@media (max-width: 720px) {
+  /* 光球视区 */
+  .globe {
+    min-height: 185px;
+  }
+}
+@media (min-width: 1001px) {
+  /* 三维光球面板 */
+  .sphere {
+    min-height: 0;
+  }
+  /* 光球视区 */
+  .globe {
+    min-height: 120px;
+  }
+}

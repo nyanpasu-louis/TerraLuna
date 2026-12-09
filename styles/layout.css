@@ -1,0 +1,145 @@
+/* 工作区布局 */
+.workspace {
+  display: grid;
+  grid-template-rows: minmax(370px, 1.28fr) minmax(330px, 1fr);
+  min-width: 0;
+}
+/* 地图与下方区域 */
+.maps,
+.lower {
+  display: grid;
+  min-width: 0;
+}
+/* 地图双栏布局 */
+.maps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* 下方区域布局 */
+.lower {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px dashed var(--rule);
+}
+/* 面板分隔线 */
+.maps > section + section,
+.lower > section + section,
+aside {
+  border-left: 1px dashed var(--rule);
+}
+/* 地图与时间控制区 */
+.map-panel,
+.controls {
+  padding: clamp(16px, 1.65vw, 28px);
+  min-width: 0;
+}
+/* 地图面板 */
+.map-panel {
+  display: flex;
+  flex-direction: column;
+}
+/* 右侧函数分析栏 */
+aside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  /* 页面布局 */
+  main {
+    grid-template-columns: minmax(0, 1fr) 295px;
+  }
+  /* 下方区域布局 */
+  .lower {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* 时间控制区 */
+  .lower > .controls {
+    border-left: 0;
+  }
+  /* 工作区布局 */
+  .workspace {
+    grid-template-rows: auto 1fr;
+  }
+  /* 地图与时间控制区 */
+  .map-panel,
+  .controls {
+    padding: 16px;
+  }
+  /* 时间控制区 */
+  .lower .controls {
+    padding-bottom: var(--footer-space);
+  }
+}
+@media (max-width: 720px) {
+  /* 页面布局 */
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  /* 工作区布局 */
+  .workspace {
+    display: block;
+  }
+  /* 地图双栏布局 */
+  .maps {
+    grid-template-columns: 1fr;
+  }
+  /* 地图面板分隔线 */
+  .maps > section + section {
+    border-left: 0;
+    border-top: 1px dashed var(--rule);
+  }
+  /* 时间控制区 */
+  .lower .controls {
+    padding: 22px 22px var(--footer-space);
+  }
+  /* 右侧函数分析栏 */
+  aside {
+    border-left: 0;
+    border-top: 1px dashed var(--rule);
+  }
+}
+@media (min-width: 1001px) {
+  /* 工作区布局 */
+  .workspace {
+    height: max(100dvh, 740px);
+    grid-template-rows: 58% 42%;
+  }
+  /* 地图与下方区域 */
+  .maps,
+  .map-panel,
+  .lower {
+    min-height: 0;
+  }
+  /* 右侧函数分析栏 */
+  aside {
+    height: max(100dvh, 740px);
+    overflow: auto;
+  }
+}
+
+@media (orientation: portrait) {
+  /* 竖屏工作台 */
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .workspace {
+    display: block;
+    height: auto;
+  }
+  .lower {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lower > .controls {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px dashed var(--rule);
+  }
+  /* 竖屏函数分析区 */
+  aside {
+    height: auto;
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px dashed var(--rule);
+  }
+}

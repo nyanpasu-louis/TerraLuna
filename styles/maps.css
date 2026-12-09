@@ -1,0 +1,111 @@
+/* 二维地图面板 */
+.maps > .map-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  overflow: hidden;
+}
+/* 地图读数栏 */
+.map-readouts {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.map-readouts {
+  bottom: 14px;
+  right: 14px;
+  padding: 5px 10px 7px;
+}
+/* 地图投影视图 */
+.projection,
+.map-view {
+  position: absolute;
+  inset: 0;
+}
+.map-view {
+  overflow: hidden;
+  cursor: crosshair;
+}
+@media (max-width: 1000px), (orientation: portrait) {
+  /* 二维地图面板 */
+  .maps > .map-panel {
+    min-height: clamp(280px, 48vw, 420px);
+  }
+}
+/* 地图绘制图层 */
+.map-layer,
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* 经纬网刻度 */
+.graticule-label {
+  font-family: Code;
+  fill: #243a3c;
+  stroke: #eeeee3;
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+/* 地图浮层 */
+.map-tip,
+.map-readouts {
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  border: 1px dashed var(--muted);
+}
+/* 悬停坐标提示 */
+.map-tip {
+  color: var(--fg);
+  padding: 4px;
+  font:
+    10px Code,
+    GenRyuMin2TC-M;
+}
+.map-tip {
+  position: absolute;
+  top: 18px;
+  right: 8px;
+  pointer-events: none;
+}
+/* 地图坐标读数 */
+.map-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.map-caption b {
+  margin-left: auto;
+  color: var(--fg);
+  font: 12px Code;
+}
+/* 天体选中标记 */
+.target-sun .sun-marker circle,
+.target-moon .opposite-marker circle:first-child,
+.target-moon .opposite-marker path {
+  stroke: #773f29;
+  stroke-width: 2px;
+}
+@media (max-width: 720px) {
+  /* 二维地图面板 */
+  .map-panel {
+    padding: 22px;
+  }
+  /* 地图坐标读数 */
+  .map-caption {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* 悬停坐标提示 */
+  .map-tip {
+    top: auto;
+    bottom: 96px;
+    right: 14px;
+  }
+}

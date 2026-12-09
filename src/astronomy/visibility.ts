@@ -51,7 +51,7 @@ export function visibleCapRadiusDeg(radiusKm: number, distanceKm: number): numbe
  * sphere, no refraction, no topography).
  */
 export function oppositeBodyView(
-  state: AstronomicalState,
+  state: Pick<AstronomicalState, 'earth' | 'moon' | 'solar'>,
   body: 'earth' | 'moon',
 ): OppositeBodyView {
   const distanceKm = state.moon.position.distanceKm;
@@ -74,7 +74,7 @@ export function oppositeBodyView(
  * which is exactly what the terminator bounds.
  */
 export function sunView(
-  state: AstronomicalState,
+  state: Pick<AstronomicalState, 'earth' | 'moon' | 'solar'>,
   body: 'earth' | 'moon',
 ): OppositeBodyView {
   const distanceKm = state.solar.distanceAu * KM_PER_AU;
@@ -89,3 +89,4 @@ export function sunView(
     distanceKm,
   };
 }
+

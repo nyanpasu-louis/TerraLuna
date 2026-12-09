@@ -19,8 +19,8 @@ const TEXTURE_WIDTH = 2048;
 const TEXTURE_HEIGHT = 1024;
 
 const EARTH_COLORS = {
-  ocean: '#c8d3d8',
-  land: '#b9c4b2',
+  ocean: '#a7bec0',
+  land: '#82998d',
   coast: '#8d9a97',
 };
 

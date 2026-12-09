@@ -1,18 +1,23 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import type { AstronomicalState } from '../types/astronomy';
-import type { BodyKind } from '../types/map';
-import type { GeoPoint } from '../types/coordinates';
-import { clamp, deg2rad, normalize180, rad2deg } from '../astronomy/coordinateTransform';
-import { TWILIGHT_HALF_WIDTH_DEG } from '../astronomy/illumination';
-import { illuminationProfileFor } from '../astronomy/time';
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { AstronomicalState } from "../types/astronomy";
+import type { BodyKind } from "../types/map";
+import type { GeoPoint } from "../types/coordinates";
+import {
+  clamp,
+  deg2rad,
+  normalize180,
+  rad2deg,
+} from "../astronomy/coordinateTransform";
+import { TWILIGHT_HALF_WIDTH_DEG } from "../astronomy/illumination";
+import { illuminationProfileFor } from "../astronomy/time";
 import {
   DAY_OVERLAY,
   NIGHT_OVERLAY,
   TERMINATOR_COLOR,
   TWILIGHT_OVERLAY,
-} from '../rendering/illuminationPalette';
-import { getBodyTexture } from './bodyTextures';
+} from "../rendering/illuminationPalette";
+import { getBodyTexture } from "./bodyTextures";
 
 /**
  * A single interactive globe.
@@ -32,8 +37,6 @@ THREE.ColorManagement.enabled = false;
 
 const SPHERE_RADIUS = 1;
 const DEFAULT_DISTANCE = 3.05;
-const MIN_DISTANCE = 1.38;
-const MAX_DISTANCE = 6.2;
 
 /** Zoom (relative to {@link DEFAULT_DISTANCE}) the globe opens and resets to. */
 export const GLOBE_HOME_ZOOM = 0.8;
@@ -41,7 +44,7 @@ const HOME_DISTANCE = DEFAULT_DISTANCE / GLOBE_HOME_ZOOM;
 
 /** 0–1 channel triple from a `#rrggbb` string, with no colour-space conversion. */
 function rgbTriple(hex: string): THREE.Vector3 {
-  const value = Number.parseInt(hex.replace('#', ''), 16);
+  const value = Number.parseInt(hex.replace("#", ""), 16);
   return new THREE.Vector3(
     ((value >> 16) & 0xff) / 255,
     ((value >> 8) & 0xff) / 255,
@@ -49,7 +52,11 @@ function rgbTriple(hex: string): THREE.Vector3 {
   );
 }
 
-function overlayTriple(overlay: { r: number; g: number; b: number }): THREE.Vector3 {
+function overlayTriple(overlay: {
+  r: number;
+  g: number;
+  b: number;
+}): THREE.Vector3 {
   return new THREE.Vector3(overlay.r / 255, overlay.g / 255, overlay.b / 255);
 }
 
@@ -86,7 +93,6 @@ export interface GlobeSceneOptions {
   initialCenter: GeoPoint;
   onHover: (point: GeoPoint | null) => void;
   onPick: (point: GeoPoint | null) => void;
-  onZoom: (zoom: number) => void;
 }
 
 /** Unit vector of a body-fixed surface point. */
@@ -122,7 +128,11 @@ function createSphereGeometry(
       const u = i / lonSegments;
       const lonDeg = -180 + u * 360;
       const direction = directionFor(lonDeg, latDeg);
-      positions.push(direction.x * radius, direction.y * radius, direction.z * radius);
+      positions.push(
+        direction.x * radius,
+        direction.y * radius,
+        direction.z * radius,
+      );
       normals.push(direction.x, direction.y, direction.z);
       uvs.push(u, v);
     }
@@ -141,15 +151,21 @@ function createSphereGeometry(
   }
 
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   return geometry;
 }
 
 /** Meridians and parallels as line segments on a shell just above the surface. */
-function createGraticuleGeometry(intervalDeg: number, radius: number): THREE.BufferGeometry {
+function createGraticuleGeometry(
+  intervalDeg: number,
+  radius: number,
+): THREE.BufferGeometry {
   const positions: number[] = [];
   const segmentDeg = 2;
   const pushPoint = (lon: number, lat: number) => {
@@ -171,11 +187,17 @@ function createGraticuleGeometry(intervalDeg: number, radius: number): THREE.Buf
   }
 
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
   return geometry;
 }
 
-function createCircleGeometry(latDeg: number, radius: number): THREE.BufferGeometry {
+function createCircleGeometry(
+  latDeg: number,
+  radius: number,
+): THREE.BufferGeometry {
   const positions: number[] = [];
   for (let lon = -180; lon < 180; lon += 2) {
     const a = directionFor(lon, latDeg).multiplyScalar(radius);
@@ -183,7 +205,10 @@ function createCircleGeometry(latDeg: number, radius: number): THREE.BufferGeome
     positions.push(a.x, a.y, a.z, b.x, b.y, b.z);
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
   return geometry;
 }
 
@@ -205,21 +230,24 @@ function createSpinArrowGeometry(radius: number): THREE.BufferGeometry {
     push(lon, lat, lon - 11, lat - 8);
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
   return geometry;
 }
 
 function createSunSpriteTexture(): THREE.Texture {
   const size = 128;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('2D canvas context unavailable');
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("2D canvas context unavailable");
   const centre = size / 2;
-  ctx.strokeStyle = '#d8b184';
+  ctx.strokeStyle = "#d8b184";
   ctx.lineWidth = 5;
-  ctx.lineCap = 'round';
+  ctx.lineCap = "round";
   for (let i = 0; i < 8; i += 1) {
     const angle = (i * Math.PI) / 4;
     ctx.beginPath();
@@ -229,10 +257,10 @@ function createSunSpriteTexture(): THREE.Texture {
   }
   ctx.beginPath();
   ctx.arc(centre, centre, 21, 0, Math.PI * 2);
-  ctx.fillStyle = '#d8b184';
+  ctx.fillStyle = "#d8b184";
   ctx.fill();
   ctx.lineWidth = 4;
-  ctx.strokeStyle = '#b98f63';
+  ctx.strokeStyle = "#b98f63";
   ctx.stroke();
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -308,7 +336,7 @@ export class GlobeScene {
 
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene: THREE.Scene;
-  private readonly camera: THREE.PerspectiveCamera;
+  private readonly camera: THREE.OrthographicCamera;
   private readonly controls: OrbitControls;
 
   private readonly material: THREE.ShaderMaterial;
@@ -320,14 +348,29 @@ export class GlobeScene {
   private readonly sunSprite: THREE.Sprite;
   private readonly selectionMarker: THREE.Group;
 
+  private readonly incidentRay = new THREE.ArrowHelper(
+    new THREE.Vector3(1, 0, 0),
+    new THREE.Vector3(),
+    0.26,
+    0xb46f4d,
+    0.07,
+    0.035,
+  );
+  private readonly earthRay = new THREE.ArrowHelper(
+    new THREE.Vector3(1, 0, 0),
+    new THREE.Vector3(),
+    0.21,
+    0x668988,
+    0.06,
+    0.034,
+  );
   private readonly sunDirection = new THREE.Vector3(0, 0, 1);
   private readonly homePosition: THREE.Vector3;
   private readonly raycaster = new THREE.Raycaster();
   private readonly pointerNdc = new THREE.Vector2();
 
   private active = false;
-  private frameId = 0;
-  private lastZoom = GLOBE_HOME_ZOOM;
+
   private lastHoverAt = 0;
   private pointerDown = { x: 0, y: 0, time: 0 };
   private disposed = false;
@@ -340,11 +383,11 @@ export class GlobeScene {
     // A fresh canvas per scene: a canvas that already owns a WebGL context
     // cannot be handed to a second renderer, so remounting (React StrictMode,
     // tab switches) must start from a clean element.
-    this.canvas = document.createElement('canvas');
-    this.canvas.className = 'globe-canvas';
+    this.canvas = document.createElement("canvas");
+    this.canvas.className = "globe-canvas";
     this.canvas.setAttribute(
-      'aria-label',
-      options.body === 'earth' ? '地球三维受光半球' : '月球三维受光半球',
+      "aria-label",
+      options.body === "earth" ? "地球三维受光半球" : "月球三维受光半球",
     );
 
     this.renderer = new THREE.WebGLRenderer({
@@ -357,21 +400,26 @@ export class GlobeScene {
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    this.camera = new THREE.OrthographicCamera(-1.4, 1.4, 1.4, -1.4, 0.1, 100);
     this.camera.up.set(0, 0, 1);
 
-    const center = directionFor(options.initialCenter.lon, options.initialCenter.lat);
+    const center = directionFor(
+      options.initialCenter.lon,
+      options.initialCenter.lat,
+    );
     this.homePosition = center.clone().multiplyScalar(HOME_DISTANCE);
+    this.camera.zoom = 1;
+    this.camera.updateProjectionMatrix();
     this.camera.position.copy(this.homePosition);
 
     this.controls = new OrbitControls(this.camera, this.canvas);
-    this.controls.enableDamping = true;
+    this.controls.enableDamping = false;
     this.controls.dampingFactor = 0.09;
     this.controls.rotateSpeed = 0.72;
     this.controls.zoomSpeed = 0.85;
     this.controls.enablePan = false;
-    this.controls.minDistance = MIN_DISTANCE;
-    this.controls.maxDistance = MAX_DISTANCE;
+    this.controls.minZoom = 0.7;
+    this.controls.maxZoom = 2.5;
     this.controls.target.set(0, 0, 0);
 
     const texture = getBodyTexture(options.body);
@@ -422,12 +470,27 @@ export class GlobeScene {
     const axisLength = SPHERE_RADIUS * 1.34;
     const cap = 0.055;
     axisGeometry.setAttribute(
-      'position',
+      "position",
       new THREE.Float32BufferAttribute(
         [
-          0, 0, -axisLength, 0, 0, axisLength,
-          -cap, 0, axisLength, cap, 0, axisLength,
-          -cap, 0, -axisLength, cap, 0, -axisLength,
+          0,
+          0,
+          -axisLength,
+          0,
+          0,
+          axisLength,
+          -cap,
+          0,
+          axisLength,
+          cap,
+          0,
+          axisLength,
+          -cap,
+          0,
+          -axisLength,
+          cap,
+          0,
+          -axisLength,
         ],
         3,
       ),
@@ -461,10 +524,13 @@ export class GlobeScene {
       }),
     );
     this.sunSprite.scale.setScalar(0.19);
-    this.scene.add(this.sunSprite);
+    this.scene.add(this.sunSprite, this.incidentRay);
+    if (this.body === "moon") this.scene.add(this.earthRay);
 
     this.selectionMarker = new THREE.Group();
-    const markerMaterial = new THREE.MeshBasicMaterial({ color: this.appearance.marker });
+    const markerMaterial = new THREE.MeshBasicMaterial({
+      color: this.appearance.marker,
+    });
     this.selectionMarker.add(
       new THREE.Mesh(new THREE.SphereGeometry(0.016, 16, 12), markerMaterial),
     );
@@ -491,12 +557,12 @@ export class GlobeScene {
     this.selectionMarker.visible = false;
     this.scene.add(this.selectionMarker);
 
-    this.controls.addEventListener('change', this.handleControlsChange);
-    this.canvas.addEventListener('pointerdown', this.handlePointerDown);
-    this.canvas.addEventListener('pointerup', this.handlePointerUp);
-    this.canvas.addEventListener('pointermove', this.handlePointerMove);
-    this.canvas.addEventListener('pointerleave', this.handlePointerLeave);
-    this.canvas.addEventListener('dblclick', this.handleDoubleClick);
+    this.controls.addEventListener("change", this.handleControlsChange);
+    this.canvas.addEventListener("pointerdown", this.handlePointerDown);
+    this.canvas.addEventListener("pointerup", this.handlePointerUp);
+    this.canvas.addEventListener("pointermove", this.handlePointerMove);
+    this.canvas.addEventListener("pointerleave", this.handlePointerLeave);
+    this.canvas.addEventListener("dblclick", this.handleDoubleClick);
 
     options.container.appendChild(this.canvas);
     this.controls.update();
@@ -506,17 +572,37 @@ export class GlobeScene {
     if (this.disposed || width === 0 || height === 0) return;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
+    const aspect = width / height;
+    this.camera.top = 1.35 / Math.min(1, aspect);
+    this.camera.bottom = -this.camera.top;
+    this.camera.right = this.camera.top * aspect;
+    this.camera.left = -this.camera.right;
     this.camera.updateProjectionMatrix();
     this.renderIfActive();
   }
 
-  setState(state: AstronomicalState): void {
+  setState(state: Pick<AstronomicalState, "earth" | "moon" | "solar">): void {
     if (this.disposed) return;
     const profile = illuminationProfileFor(state, this.body);
-    this.sunDirection.copy(directionFor(profile.subsolarLonDeg, profile.subsolarLatDeg));
-    (this.material.uniforms.uSun.value as THREE.Vector3).copy(this.sunDirection);
-    this.sunSprite.position.copy(this.sunDirection).multiplyScalar(SPHERE_RADIUS * 1.012);
+    this.sunDirection.copy(
+      directionFor(profile.subsolarLonDeg, profile.subsolarLatDeg),
+    );
+    (this.material.uniforms.uSun.value as THREE.Vector3).copy(
+      this.sunDirection,
+    );
+    this.incidentRay.position.copy(this.sunDirection).multiplyScalar(1.3);
+    this.incidentRay.setDirection(this.sunDirection.clone().negate());
+    if (this.body === "moon") {
+      const earth = directionFor(
+        state.moon.subEarthLonDeg,
+        state.moon.subEarthLatDeg,
+      );
+      this.earthRay.position.copy(earth).multiplyScalar(1.01);
+      this.earthRay.setDirection(earth);
+    }
+    this.sunSprite.position
+      .copy(this.sunDirection)
+      .multiplyScalar(SPHERE_RADIUS * 1.012);
     this.renderIfActive();
   }
 
@@ -529,7 +615,9 @@ export class GlobeScene {
     }
     const direction = directionFor(point.lon, point.lat);
     this.selectionMarker.visible = true;
-    this.selectionMarker.position.copy(direction).multiplyScalar(SPHERE_RADIUS * 1.006);
+    this.selectionMarker.position
+      .copy(direction)
+      .multiplyScalar(SPHERE_RADIUS * 1.006);
     this.selectionMarker.quaternion.setFromUnitVectors(
       new THREE.Vector3(0, 0, 1),
       direction,
@@ -551,27 +639,15 @@ export class GlobeScene {
   setActive(active: boolean): void {
     if (this.disposed || this.active === active) return;
     this.active = active;
-    if (active) {
-      this.startLoop();
-      this.renderer.render(this.scene, this.camera);
-    } else {
-      this.stopLoop();
-    }
+    this.renderIfActive();
   }
 
   reset(): void {
     if (this.disposed) return;
+    this.camera.zoom = 1;
+    this.camera.updateProjectionMatrix();
     this.camera.position.copy(this.homePosition);
     this.controls.target.set(0, 0, 0);
-    this.controls.update();
-    this.renderIfActive();
-  }
-
-  zoomBy(factor: number): void {
-    if (this.disposed) return;
-    const distance = this.camera.position.length();
-    const next = clamp(distance * factor, MIN_DISTANCE, MAX_DISTANCE);
-    this.camera.position.copy(this.camera.position.clone().normalize().multiplyScalar(next));
     this.controls.update();
     this.renderIfActive();
   }
@@ -579,24 +655,29 @@ export class GlobeScene {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    this.stopLoop();
+
     const canvas = this.canvas;
-    canvas.removeEventListener('pointerdown', this.handlePointerDown);
-    canvas.removeEventListener('pointerup', this.handlePointerUp);
-    canvas.removeEventListener('pointermove', this.handlePointerMove);
-    canvas.removeEventListener('pointerleave', this.handlePointerLeave);
-    canvas.removeEventListener('dblclick', this.handleDoubleClick);
-    this.controls.removeEventListener('change', this.handleControlsChange);
+    canvas.removeEventListener("pointerdown", this.handlePointerDown);
+    canvas.removeEventListener("pointerup", this.handlePointerUp);
+    canvas.removeEventListener("pointermove", this.handlePointerMove);
+    canvas.removeEventListener("pointerleave", this.handlePointerLeave);
+    canvas.removeEventListener("dblclick", this.handleDoubleClick);
+    this.controls.removeEventListener("change", this.handleControlsChange);
     this.controls.dispose();
 
     this.scene.traverse((object) => {
-      if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
+      if (
+        object instanceof THREE.Mesh ||
+        object instanceof THREE.LineSegments
+      ) {
         object.geometry.dispose();
         const material = object.material;
         if (Array.isArray(material)) material.forEach((item) => item.dispose());
         else material.dispose();
       }
     });
+    this.incidentRay.dispose();
+    this.earthRay.dispose();
     this.sunSprite.geometry.dispose();
     if (this.sunSprite.material.map) this.sunSprite.material.map.dispose();
     this.sunSprite.material.dispose();
@@ -606,40 +687,20 @@ export class GlobeScene {
     canvas.remove();
   }
 
-  private startLoop(): void {
-    if (this.frameId !== 0) return;
-    this.frameId = requestAnimationFrame(this.tick);
-  }
-
-  private stopLoop(): void {
-    if (this.frameId !== 0) {
-      cancelAnimationFrame(this.frameId);
-      this.frameId = 0;
-    }
-  }
-
   private renderIfActive(): void {
     if (!this.active) return;
     this.renderer.render(this.scene, this.camera);
   }
 
-  private tick = (): void => {
-    this.frameId = requestAnimationFrame(this.tick);
-    if (!this.active) return;
-    this.controls.update();
-    this.renderer.render(this.scene, this.camera);
-  };
-
   private handleControlsChange = (): void => {
-    const zoom = DEFAULT_DISTANCE / Math.max(this.camera.position.length(), 0.001);
-    if (Math.abs(zoom - this.lastZoom) > 0.005) {
-      this.lastZoom = zoom;
-      this.options.onZoom(zoom);
-    }
+    this.renderIfActive();
   };
-
   private handlePointerDown = (event: PointerEvent): void => {
-    this.pointerDown = { x: event.clientX, y: event.clientY, time: performance.now() };
+    this.pointerDown = {
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+    };
   };
 
   private handlePointerUp = (event: PointerEvent): void => {
