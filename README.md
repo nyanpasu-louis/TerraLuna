@@ -2,6 +2,8 @@
 
 地球与月球的交互式光照工作台。两幅墨卡托地图、两个可旋转的正交光球和右侧参数分析器共享同一次天文计算。
 
+## 电子宠物
+
 ![Stone Badge](https://stone.professorlee.work/api/stone/nyanpasu-louis/TerraLuna)
 
 ## 来源与许可
