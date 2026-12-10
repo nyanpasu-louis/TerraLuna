@@ -1,6 +1,7 @@
 # TerraLuna
 
-地球与月球的交互式光照工作台。两幅墨卡托地图、两个可旋转的正交光球和右侧参数分析器共享同一次天文计算。应用在浏览器本地运行，生产版本不依赖在线星历、地图服务或字体服务。
+地球与月球的交互式光照工作台。两幅墨卡托地图、两个可旋转的正交光球和右侧参数分析器共享同一次天文计算。
+
 ![Stone Badge](https://stone.professorlee.work/api/stone/nyanpasu-louis/TerraLuna)
 
 ## 来源与许可
