@@ -487,7 +487,7 @@ function App() {
         </div>
         <div className="model">
           <button onClick={() => setInfo(!info)} aria-expanded={info}>
-            {noon ? "Github @nyampasu-louis" : "Github @nyampasu-louis"} <span>ⓘ</span>
+            {noon ? "Github @nyanpasu-louis" : "Github @nyanpasu-louis"} <span>ⓘ</span>
           </button>
           {info && (
             <p>
