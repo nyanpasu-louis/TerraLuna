@@ -20,7 +20,7 @@
 /* TerraLuna 页面标题 */
 h1 {
   font:
-    clamp(40px, 3.9vw, 70px)/1.1 Atlas,
+    500 clamp(40px, 3.9vw, 70px)/1.1 Newsreader,
     serif;
   
 }
@@ -31,7 +31,7 @@ h1 {
 /* 参数分类标签页 */
 .categories {
   font:
-    20px Atlas,
+    500 20px Newsreader,
     serif;
   gap: 18px;
 }

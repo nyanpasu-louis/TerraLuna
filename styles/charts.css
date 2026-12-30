@@ -11,7 +11,7 @@
 }
 /* 结果大数值 */
 .metric {
-  font: clamp(38px, 3.4vw, 58px)/1.1 Atlas;
+  font: 500 clamp(38px, 3.4vw, 58px)/1.1 Newsreader;
   letter-spacing: 0rem;
   margin: 28px 0 22px;
 }

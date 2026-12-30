@@ -1,7 +1,9 @@
-/* Atlas 字体 */
+/* Newsreader 字体 */
 @font-face {
-  font-family: Atlas;
-  src: url(../fonts/AnthropicSerif-Display-Regular-Static.otf);
+  font-family: Newsreader;
+  src: url("../fonts/Newsreader-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 500 600;
+  font-display: swap;
 }
 /* GenRyuMin2TC-M 字体 */
 @font-face {
